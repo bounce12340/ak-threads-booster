@@ -94,6 +94,12 @@ flowchart LR
 - **免申請 Threads API**：全部交由個人 AI 直接抓取貼文與每則讀者留言，自動建立**留言者畫像特徵**（`audience_labels.jsonl`、`audience_agents.json`）。
 - 發文前在獨立 context 模擬這群真實讀者（外加陌生人與安靜收藏者）會不會停下來、會不會反駁，強制給出具體負面並與歷史相似貼文基準線並列。
 
+### 6. Instagram 支援（`/ig`）
+- **自己的 IG 帳號**（商業或創作者帳號）：用 Instagram API（Instagram Login）抓貼文與 Insights 存成 `ig_daily_tracker.json`，與 Threads 資料分開；沒有 API 時可改用官方匯出檔（只有文案，沒有數據）。
+- **發文前驗收**：`ig_checks.py` 先跑 caption、比例、時長、標籤等硬檢查並抽出畫面，Agent 再逐張看圖，判斷前 3 秒、文字密度與安全區、他 App 浮水印、封面與首張輪播，紅線先講。
+- **發文後復盤**：拿你自己同格式（影音／圖文／輪播）的歷史當基準，以「每觸及」比率與信心層級給判定、最強與最弱訊號、一個下一步實驗。
+- 規則一律標示來源層級，屬於待校準的假設，不是保證。**不支援限時動態，不代發。**
+
 ---
 
 ## 快速安裝
@@ -137,7 +143,7 @@ git clone https://github.com/akseolabs-seo/AK-Threads-booster.git
 ## 詳細參考
 
 <details>
-<summary><strong>📦 全部 13 個指令模組一覽</strong></summary>
+<summary><strong>📦 全部 14 個指令模組一覽</strong></summary>
 
 | 指令 | 功能說明 |
 |---|---|
@@ -146,6 +152,7 @@ git clone https://github.com/akseolabs-seo/AK-Threads-booster.git
 | `/draft` | **兩段式起草**：先寫立場與結構計畫，再照改寫規則與範例寫稿；預設給 1 個最強開頭＋現成接球文案 |
 | `/analyze` | **發文前診斷**（不亂改原文）：R1–R12 紅線掃描、正文外連與多標籤檢查、語感偏離與 AI 味標記 |
 | `/audience` | **虛擬群眾試讀**：用真實讀者留言建立角色，發文前模擬反應並與歷史基準線並列 |
+| `/ig` | **Instagram**：連接或更新自己的 IG 數據、影音／圖文貼文發文前驗收（含逐張看圖）、發文後與同格式基準比對的復盤；不支援限時動態 |
 | `/topics` | 從歷史對話、讀者留言與垂直領域找下一批選題，避開切角疲乏（Topic Fatigue） |
 | `/voice` | 建立與檢查聲音模型（留存貼文、中性配對、改寫規則、我怎麼想、盲測評審、`agent-pack`、Voice Seed） |
 | `/setup` / `/refresh` | 匯入或更新歷史貼文與讀者留言（Agent 直接採集為主，Threads API 為純選配，完整保留換行） |

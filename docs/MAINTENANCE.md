@@ -55,6 +55,20 @@ Legacy `token_mode` is ignored without error. It was removed because the questio
 | Baseline always shown, `review` and `loo` | Calibration is the only evidence the agents are worth reading; an honest "no demonstrated advantage" is a valid result. | Never. |
 | Reader versus author text in the tracker schema | Mixing the author's replies into reader text made the old audience layer analyse the author's own words. | The importer guarantees the split. |
 
+## Instagram (`/ig`, 3.1)
+
+| Component | Reason | Strip when |
+|---|---|---|
+| Separate `ig_daily_tracker.json` | Instagram metrics, formats and baselines differ from Threads; mixing them would corrupt both baselines. | Never; one tracker per platform. |
+| Instagram API with Instagram Login (no Facebook Page) | Simplest official read path for one's own Professional account, Standard Access without App Review; scopes limited to `instagram_business_basic` and `instagram_business_manage_comments`. | Meta changes the login or scope model, or a Page-linked flow becomes the only route for insights. |
+| Export parser fallback | Personal accounts cannot use the API; captions still support voice and the pre-publish check, but review has no metrics to compare. | Never; the fallback is the only route for personal accounts. |
+| Script-first check, then agent opens listed frames | Watermarks, hook, text density and safe zones are visual; scripts only measure (ratio, duration, caption). Requiring the agent to open each listed image prevents claims about frames it never saw. | A deterministic detector replaces visual review for a given check. |
+| Per-reach ratios against the user's same-format baseline, age buckets, confidence tiers | Reach differs enormously between posts and metrics lag up to 48 hours; Reels and image/carousel behave differently. | The platform exposes a native own-account benchmark. |
+| `knowledge/ig/algorithm-card.md` with source tiers | Official sources publish signals without weights; many popular numbers are third-party. Tiering keeps hypotheses from being quoted as facts. | A rule is promoted from a hypothesis to a hard check after verification on the official page. |
+| Stories and publishing excluded | Story insights vanish after 24 hours and need polling; publishing needs extra scopes and risks unattended posts. | Never for auto-posting (the skill does not post for the user). |
+
+Maintenance notes: `knowledge/ig/algorithm-card.md` is a quick card (version 0.1.0 draft) backed by `docs/research/instagram-api-and-rules-2026-12.md`; re-verify any item taken from relayed pages before turning it into a blocking rule. Metric names change (plays, impressions and video_views were removed): update `scripts/fetch_instagram.py` and `skills/ig/references/metrics.md` together. The Instagram card is not part of the text-only edition: `/ig` needs scripts and image reading, so `scripts/sync_muse.py` does not copy it.
+
 ## Workspace
 
 `threads_workspace.json` is the shared hand-off between skills and agent sessions. Reason: ideas, drafts and the queue must survive across sessions and tools. Strip when they share a database. Writes re-read and bump `revision` so neither side overwrites the other.

@@ -111,6 +111,15 @@ skills:
     min_posts_for_full: 1
     degradation_tier: "manual actual-vs-prediction only"
 
+  - name: ig
+    version: "3.0.0"
+    path: "skills/ig/SKILL.md"
+    trigger_words: ["ig", "instagram", "reels", "carousel", "IG", "輪播", "影音貼文", "圖文貼文", "IG 檢查", "IG 復盤", "IG 設定"]
+    required_data: ["ig tracker"]
+    allowed_tools: ["Read", "Write", "Grep", "Glob", "Bash"]
+    min_posts_for_full: 10
+    degradation_tier: "red-line and visual check only, no baseline comparison"
+
   - name: update
     version: "3.0.0"
     path: "skills/update/SKILL.md"

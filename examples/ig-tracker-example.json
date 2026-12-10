@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "_meta": {
+    "schema_version_notes": "Bump on breaking changes. Additive optional fields do not bump. Every metric is optional: null means 'not available', never 0. The caption is stored in `text` (same field as the Threads tracker) so voice.py can read it.",
+    "generated_by": "ak-threads-booster",
+    "template_version": "1.0.0",
+    "note": "Synthetic example data, not a real account."
+  },
+  "platform": "instagram",
+  "account": {
+    "handle": "@example_creator",
+    "source": "api",
+    "timezone": "Asia/Taipei"
+  },
+  "posts": [
+    {
+      "id": "17900000000000012",
+      "platform": "instagram",
+      "format": "reel",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/EX0012/",
+      "shortcode": "EX0012",
+      "created_at": "2026-11-14T02:30:00+00:00",
+      "posting_time_slot": "Sat 06:00-11:59",
+      "text": "三個整理小技巧 #整理 #生活 第12則",
+      "word_count": 14,
+      "hashtags": [
+        "整理",
+        "生活"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 3417,
+        "reach": 2441,
+        "likes": 158,
+        "comments": 1,
+        "saved": 15,
+        "shares": 72,
+        "reposts": 5,
+        "total_interactions": 246,
+        "follows": null,
+        "profile_visits": null,
+        "avg_watch_time_ms": 7734,
+        "total_view_time_ms": 17085000,
+        "skip_rate": 0.5
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-11-15T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 2050,
+            "reach": 1464,
+            "likes": 94,
+            "comments": 0,
+            "saved": 9,
+            "shares": 43,
+            "reposts": 3,
+            "total_interactions": 147,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 4640,
+            "total_view_time_ms": 10251000,
+            "skip_rate": 0.5
+          }
+        },
+        {
+          "captured_at": "2026-11-17T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 3417,
+            "reach": 2441,
+            "likes": 158,
+            "comments": 1,
+            "saved": 15,
+            "shares": 72,
+            "reposts": 5,
+            "total_interactions": 246,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 7734,
+            "total_view_time_ms": 17085000,
+            "skip_rate": 0.5
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000011",
+      "platform": "instagram",
+      "format": "carousel",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0011/",
+      "shortcode": "EX0011",
+      "created_at": "2026-11-10T02:30:00+00:00",
+      "posting_time_slot": "Tue 06:00-11:59",
+      "text": "五步驟設定教學 #教學 #AI 第11則",
+      "word_count": 13,
+      "hashtags": [
+        "教學",
+        "AI"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": 5,
+      "metrics": {
+        "views": 2082,
+        "reach": 1893,
+        "likes": 122,
+        "comments": 9,
+        "saved": 32,
+        "shares": 62,
+        "reposts": 0,
+        "total_interactions": 225,
+        "follows": 2,
+        "profile_visits": 44,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-11-11T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 1249,
+            "reach": 1135,
+            "likes": 73,
+            "comments": 5,
+            "saved": 19,
+            "shares": 37,
+            "reposts": 0,
+            "total_interactions": 135,
+            "follows": 1,
+            "profile_visits": 26,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-11-13T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 2082,
+            "reach": 1893,
+            "likes": 122,
+            "comments": 9,
+            "saved": 32,
+            "shares": 62,
+            "reposts": 0,
+            "total_interactions": 225,
+            "follows": 2,
+            "profile_visits": 44,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000010",
+      "platform": "instagram",
+      "format": "image",
+      "media_type": "IMAGE",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0010/",
+      "shortcode": "EX0010",
+      "created_at": "2026-11-06T02:30:00+00:00",
+      "posting_time_slot": "Fri 06:00-11:59",
+      "text": "今天的早餐 #早餐 第10則",
+      "word_count": 10,
+      "hashtags": [
+        "早餐"
+      ],
+      "hashtag_count": 1,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 1292,
+        "reach": 1175,
+        "likes": 79,
+        "comments": 2,
+        "saved": 33,
+        "shares": 23,
+        "reposts": 5,
+        "total_interactions": 137,
+        "follows": 2,
+        "profile_visits": 50,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-11-07T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 775,
+            "reach": 705,
+            "likes": 47,
+            "comments": 1,
+            "saved": 19,
+            "shares": 13,
+            "reposts": 3,
+            "total_interactions": 82,
+            "follows": 1,
+            "profile_visits": 30,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-11-09T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 1292,
+            "reach": 1175,
+            "likes": 79,
+            "comments": 2,
+            "saved": 33,
+            "shares": 23,
+            "reposts": 5,
+            "total_interactions": 137,
+            "follows": 2,
+            "profile_visits": 50,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000009",
+      "platform": "instagram",
+      "format": "reel",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/EX0009/",
+      "shortcode": "EX0009",
+      "created_at": "2026-11-02T02:30:00+00:00",
+      "posting_time_slot": "Mon 06:00-11:59",
+      "text": "三個整理小技巧 #整理 #生活 第9則",
+      "word_count": 14,
+      "hashtags": [
+        "整理",
+        "生活"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 3537,
+        "reach": 2527,
+        "likes": 186,
+        "comments": 11,
+        "saved": 40,
+        "shares": 66,
+        "reposts": 0,
+        "total_interactions": 303,
+        "follows": null,
+        "profile_visits": null,
+        "avg_watch_time_ms": 3967,
+        "total_view_time_ms": 17685000,
+        "skip_rate": 0.35
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-11-03T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 2122,
+            "reach": 1516,
+            "likes": 111,
+            "comments": 6,
+            "saved": 24,
+            "shares": 39,
+            "reposts": 0,
+            "total_interactions": 181,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 2380,
+            "total_view_time_ms": 10611000,
+            "skip_rate": 0.35
+          }
+        },
+        {
+          "captured_at": "2026-11-05T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 3537,
+            "reach": 2527,
+            "likes": 186,
+            "comments": 11,
+            "saved": 40,
+            "shares": 66,
+            "reposts": 0,
+            "total_interactions": 303,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 3967,
+            "total_view_time_ms": 17685000,
+            "skip_rate": 0.35
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000008",
+      "platform": "instagram",
+      "format": "carousel",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0008/",
+      "shortcode": "EX0008",
+      "created_at": "2026-10-28T02:30:00+00:00",
+      "posting_time_slot": "Wed 06:00-11:59",
+      "text": "五步驟設定教學 #教學 #AI 第8則",
+      "word_count": 13,
+      "hashtags": [
+        "教學",
+        "AI"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": 5,
+      "metrics": {
+        "views": 1899,
+        "reach": 1727,
+        "likes": 73,
+        "comments": 2,
+        "saved": 38,
+        "shares": 23,
+        "reposts": 4,
+        "total_interactions": 136,
+        "follows": 9,
+        "profile_visits": 77,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-29T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 1139,
+            "reach": 1036,
+            "likes": 43,
+            "comments": 1,
+            "saved": 22,
+            "shares": 13,
+            "reposts": 2,
+            "total_interactions": 81,
+            "follows": 5,
+            "profile_visits": 46,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-10-31T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 1899,
+            "reach": 1727,
+            "likes": 73,
+            "comments": 2,
+            "saved": 38,
+            "shares": 23,
+            "reposts": 4,
+            "total_interactions": 136,
+            "follows": 9,
+            "profile_visits": 77,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000007",
+      "platform": "instagram",
+      "format": "image",
+      "media_type": "IMAGE",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0007/",
+      "shortcode": "EX0007",
+      "created_at": "2026-10-24T02:30:00+00:00",
+      "posting_time_slot": "Sat 06:00-11:59",
+      "text": "今天的早餐 #早餐 第7則",
+      "word_count": 10,
+      "hashtags": [
+        "早餐"
+      ],
+      "hashtag_count": 1,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 1477,
+        "reach": 1343,
+        "likes": 73,
+        "comments": 8,
+        "saved": 21,
+        "shares": 21,
+        "reposts": 4,
+        "total_interactions": 123,
+        "follows": 14,
+        "profile_visits": 56,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-25T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 886,
+            "reach": 805,
+            "likes": 43,
+            "comments": 4,
+            "saved": 12,
+            "shares": 12,
+            "reposts": 2,
+            "total_interactions": 73,
+            "follows": 8,
+            "profile_visits": 33,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-10-27T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 1477,
+            "reach": 1343,
+            "likes": 73,
+            "comments": 8,
+            "saved": 21,
+            "shares": 21,
+            "reposts": 4,
+            "total_interactions": 123,
+            "follows": 14,
+            "profile_visits": 56,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000006",
+      "platform": "instagram",
+      "format": "reel",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/EX0006/",
+      "shortcode": "EX0006",
+      "created_at": "2026-10-20T02:30:00+00:00",
+      "posting_time_slot": "Tue 06:00-11:59",
+      "text": "三個整理小技巧 #整理 #生活 第6則",
+      "word_count": 14,
+      "hashtags": [
+        "整理",
+        "生活"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 4034,
+        "reach": 2882,
+        "likes": 168,
+        "comments": 3,
+        "saved": 41,
+        "shares": 69,
+        "reposts": 0,
+        "total_interactions": 281,
+        "follows": null,
+        "profile_visits": null,
+        "avg_watch_time_ms": 7623,
+        "total_view_time_ms": 20170000,
+        "skip_rate": 0.22
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-21T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 2420,
+            "reach": 1729,
+            "likes": 100,
+            "comments": 1,
+            "saved": 24,
+            "shares": 41,
+            "reposts": 0,
+            "total_interactions": 168,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 4573,
+            "total_view_time_ms": 12102000,
+            "skip_rate": 0.22
+          }
+        },
+        {
+          "captured_at": "2026-10-23T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 4034,
+            "reach": 2882,
+            "likes": 168,
+            "comments": 3,
+            "saved": 41,
+            "shares": 69,
+            "reposts": 0,
+            "total_interactions": 281,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 7623,
+            "total_view_time_ms": 20170000,
+            "skip_rate": 0.22
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000005",
+      "platform": "instagram",
+      "format": "carousel",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0005/",
+      "shortcode": "EX0005",
+      "created_at": "2026-10-16T02:30:00+00:00",
+      "posting_time_slot": "Fri 06:00-11:59",
+      "text": "五步驟設定教學 #教學 #AI 第5則",
+      "word_count": 13,
+      "hashtags": [
+        "教學",
+        "AI"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": 5,
+      "metrics": {
+        "views": 2437,
+        "reach": 2216,
+        "likes": 82,
+        "comments": 1,
+        "saved": 42,
+        "shares": 54,
+        "reposts": 5,
+        "total_interactions": 179,
+        "follows": 5,
+        "profile_visits": 23,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-17T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 1462,
+            "reach": 1329,
+            "likes": 49,
+            "comments": 0,
+            "saved": 25,
+            "shares": 32,
+            "reposts": 3,
+            "total_interactions": 107,
+            "follows": 3,
+            "profile_visits": 13,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-10-19T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 2437,
+            "reach": 2216,
+            "likes": 82,
+            "comments": 1,
+            "saved": 42,
+            "shares": 54,
+            "reposts": 5,
+            "total_interactions": 179,
+            "follows": 5,
+            "profile_visits": 23,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000004",
+      "platform": "instagram",
+      "format": "image",
+      "media_type": "IMAGE",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0004/",
+      "shortcode": "EX0004",
+      "created_at": "2026-10-12T02:30:00+00:00",
+      "posting_time_slot": "Mon 06:00-11:59",
+      "text": "今天的早餐 #早餐 第4則",
+      "word_count": 10,
+      "hashtags": [
+        "早餐"
+      ],
+      "hashtag_count": 1,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 828,
+        "reach": 753,
+        "likes": 44,
+        "comments": 6,
+        "saved": 4,
+        "shares": 9,
+        "reposts": 4,
+        "total_interactions": 63,
+        "follows": 4,
+        "profile_visits": 47,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-13T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 496,
+            "reach": 451,
+            "likes": 26,
+            "comments": 3,
+            "saved": 2,
+            "shares": 5,
+            "reposts": 2,
+            "total_interactions": 37,
+            "follows": 2,
+            "profile_visits": 28,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-10-15T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 828,
+            "reach": 753,
+            "likes": 44,
+            "comments": 6,
+            "saved": 4,
+            "shares": 9,
+            "reposts": 4,
+            "total_interactions": 63,
+            "follows": 4,
+            "profile_visits": 47,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000003",
+      "platform": "instagram",
+      "format": "reel",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/EX0003/",
+      "shortcode": "EX0003",
+      "created_at": "2026-10-08T02:30:00+00:00",
+      "posting_time_slot": "Thu 06:00-11:59",
+      "text": "三個整理小技巧 #整理 #生活 第3則",
+      "word_count": 14,
+      "hashtags": [
+        "整理",
+        "生活"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 1219,
+        "reach": 871,
+        "likes": 50,
+        "comments": 0,
+        "saved": 22,
+        "shares": 8,
+        "reposts": 1,
+        "total_interactions": 80,
+        "follows": null,
+        "profile_visits": null,
+        "avg_watch_time_ms": 8166,
+        "total_view_time_ms": 6095000,
+        "skip_rate": 0.39
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-09T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 731,
+            "reach": 522,
+            "likes": 30,
+            "comments": 0,
+            "saved": 13,
+            "shares": 4,
+            "reposts": 0,
+            "total_interactions": 48,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 4899,
+            "total_view_time_ms": 3657000,
+            "skip_rate": 0.39
+          }
+        },
+        {
+          "captured_at": "2026-10-11T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 1219,
+            "reach": 871,
+            "likes": 50,
+            "comments": 0,
+            "saved": 22,
+            "shares": 8,
+            "reposts": 1,
+            "total_interactions": 80,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": 8166,
+            "total_view_time_ms": 6095000,
+            "skip_rate": 0.39
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000002",
+      "platform": "instagram",
+      "format": "carousel",
+      "media_type": "CAROUSEL_ALBUM",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0002/",
+      "shortcode": "EX0002",
+      "created_at": "2026-10-04T02:30:00+00:00",
+      "posting_time_slot": "Sun 06:00-11:59",
+      "text": "五步驟設定教學 #教學 #AI 第2則",
+      "word_count": 13,
+      "hashtags": [
+        "教學",
+        "AI"
+      ],
+      "hashtag_count": 2,
+      "mentions": [],
+      "carousel_count": 5,
+      "metrics": {
+        "views": 3175,
+        "reach": 2887,
+        "likes": 94,
+        "comments": 8,
+        "saved": 29,
+        "shares": 23,
+        "reposts": 3,
+        "total_interactions": 154,
+        "follows": 2,
+        "profile_visits": 40,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-05T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 1905,
+            "reach": 1732,
+            "likes": 56,
+            "comments": 4,
+            "saved": 17,
+            "shares": 13,
+            "reposts": 1,
+            "total_interactions": 92,
+            "follows": 1,
+            "profile_visits": 24,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-10-07T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 3175,
+            "reach": 2887,
+            "likes": 94,
+            "comments": 8,
+            "saved": 29,
+            "shares": 23,
+            "reposts": 3,
+            "total_interactions": 154,
+            "follows": 2,
+            "profile_visits": 40,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "17900000000000001",
+      "platform": "instagram",
+      "format": "image",
+      "media_type": "IMAGE",
+      "media_product_type": "FEED",
+      "permalink": "https://www.instagram.com/p/EX0001/",
+      "shortcode": "EX0001",
+      "created_at": "2026-10-01T02:30:00+00:00",
+      "posting_time_slot": "Thu 06:00-11:59",
+      "text": "今天的早餐 #早餐 第1則",
+      "word_count": 10,
+      "hashtags": [
+        "早餐"
+      ],
+      "hashtag_count": 1,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": 2008,
+        "reach": 1826,
+        "likes": 141,
+        "comments": 6,
+        "saved": 38,
+        "shares": 13,
+        "reposts": 4,
+        "total_interactions": 198,
+        "follows": 3,
+        "profile_visits": 56,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-10-02T02:30:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 1204,
+            "reach": 1095,
+            "likes": 84,
+            "comments": 3,
+            "saved": 22,
+            "shares": 7,
+            "reposts": 2,
+            "total_interactions": 118,
+            "follows": 1,
+            "profile_visits": 33,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        },
+        {
+          "captured_at": "2026-10-04T02:30:00+00:00",
+          "hours_since_publish": 72.0,
+          "metrics": {
+            "views": 2008,
+            "reach": 1826,
+            "likes": 141,
+            "comments": 6,
+            "saved": 38,
+            "shares": 13,
+            "reposts": 4,
+            "total_interactions": 198,
+            "follows": 3,
+            "profile_visits": 56,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    },
+    {
+      "id": "export_1759000000_ab12cd",
+      "platform": "instagram",
+      "format": "image",
+      "media_type": "IMAGE",
+      "media_product_type": "FEED",
+      "permalink": "",
+      "shortcode": null,
+      "created_at": "2025-09-28T03:20:00+00:00",
+      "posting_time_slot": "Sun 06:00-11:59",
+      "text": "匯入的舊貼文 #舊",
+      "word_count": 7,
+      "hashtags": [
+        "舊"
+      ],
+      "hashtag_count": 1,
+      "mentions": [],
+      "carousel_count": null,
+      "metrics": {
+        "views": null,
+        "reach": null,
+        "likes": null,
+        "comments": null,
+        "saved": null,
+        "shares": null,
+        "reposts": null,
+        "total_interactions": null,
+        "follows": null,
+        "profile_visits": null,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [],
+      "comments": [],
+      "source": {
+        "origin": "export",
+        "data_completeness": "captions_only",
+        "incomplete_fields": [
+          "metrics",
+          "comments",
+          "permalink"
+        ]
+      }
+    }
+  ],
+  "last_updated": "2026-11-20T00:00:00+00:00"
+}
