@@ -94,6 +94,12 @@ flowchart LR
 - **No Threads API token required**: your personal AI gathers posts and reader comments directly and builds **commenter personas** (`audience_labels.jsonl`, `audience_agents.json`).
 - Runs isolated pre-publish simulations forcing hook-first stop decisions and concrete negatives beside your historical baseline.
 
+### 6. Instagram Support (`/ig`)
+- **Your own IG account** (Business or Creator): pulls posts and Insights through the Instagram API (Instagram Login) into `ig_daily_tracker.json`, kept separate from Threads data; without API access, the official data export gives captions only (no metrics).
+- **Pre-publish check**: `ig_checks.py` runs the hard checks (caption, ratio, duration, hashtags) and extracts frames; the agent then opens every image to judge the first 3 seconds, text density and safe zones, foreign-app watermarks, cover and first slide. Red lines come first.
+- **Post-publish review**: compares against your own same-format history (video / image / carousel) as per-reach ratios with a confidence tier, then gives a verdict, strongest and weakest signal, and one next test.
+- Every rule carries a source tier and is a hypothesis to calibrate, not a guarantee. **Stories are not supported; nothing is posted for you.**
+
 ---
 
 ## Quick Install
@@ -135,7 +141,7 @@ Requires **Python 3.9+** (standard library only for the voice engine and determi
 ## Reference
 
 <details>
-<summary><strong>📦 All 13 Modules</strong></summary>
+<summary><strong>📦 All 14 Modules</strong></summary>
 
 | Module | What it does |
 |---|---|
@@ -144,6 +150,7 @@ Requires **Python 3.9+** (standard library only for the voice engine and determi
 | `/draft` | Two-stage drafting (plan → voice-matched prose) with 1 best opener + ready first comment & 6–8h self-reply |
 | `/analyze` | Pre-publish diagnosis (never rewrites): R1–R12 red lines, body-link & tag checks, voice drift, AI-tone flags |
 | `/audience` | Evidence-backed reader simulation beside historical baselines, with post-publish review & backtests |
+| `/ig` | Instagram: connect or refresh your own data, pre-publish check of a Reel / image / carousel with visual review, post-publish review against your same-format baseline; no stories |
 | `/topics` | Mine history, comments, and niche discussions while preventing Topic Fatigue |
 | `/voice` | Build & audit your voice model (holdout, pairs, rules, mind, blind judge, `agent-pack`, Voice Seed) |
 | `/setup` / `/refresh` | Gather or update posts and reader comments (agent-direct by default; Threads API optional) |

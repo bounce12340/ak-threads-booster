@@ -11,6 +11,7 @@ Version: 1.4.0
 Destructive writes — require backup + atomic replace:
 
 - `threads_daily_tracker.json`
+- `ig_daily_tracker.json` (written only by `fetch_instagram.py` / `parse_ig_export.py`; merges keep existing metrics, snapshots and comments)
 - `style_guide.md`
 - `concept_library.md`
 - `brand_voice.md` (only the machine-managed blocks between `<!-- akb:learned:start -->` / `<!-- akb:learned:end -->`, the rules and mind markers below, and the never-list are written by scripts; everything else, including `## 我的補充`, is user-owned and never overwritten)

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "_meta": {
+    "schema_version_notes": "Bump on breaking changes. Additive optional fields do not bump. Every metric is optional: null means 'not available', never 0. The caption is stored in `text` (same field as the Threads tracker) so voice.py can read it.",
+    "generated_by": "ak-threads-booster",
+    "template_version": "1.0.0"
+  },
+  "platform": "instagram",
+  "account": {
+    "handle": "@your_instagram_handle",
+    "source": "api",
+    "timezone": "Asia/Taipei"
+  },
+  "posts": [
+    {
+      "id": "17900000000000001",
+      "platform": "instagram",
+      "format": "reel",
+      "media_type": "VIDEO",
+      "media_product_type": "REELS",
+      "permalink": "https://www.instagram.com/reel/EXAMPLE1/",
+      "shortcode": "EXAMPLE1",
+      "created_at": "2026-12-01T10:00:00+00:00",
+      "posting_time_slot": "Tue 18:00-23:59",
+      "text": "範例標題 #主題 @someone\n內文第二行",
+      "word_count": 12,
+      "hashtags": [
+        "主題"
+      ],
+      "hashtag_count": 1,
+      "mentions": [
+        "someone"
+      ],
+      "carousel_count": null,
+      "metrics": {
+        "views": 1200,
+        "reach": 800,
+        "likes": null,
+        "comments": null,
+        "saved": null,
+        "shares": null,
+        "reposts": null,
+        "total_interactions": null,
+        "follows": null,
+        "profile_visits": null,
+        "avg_watch_time_ms": null,
+        "total_view_time_ms": null,
+        "skip_rate": null
+      },
+      "snapshots": [
+        {
+          "captured_at": "2026-12-02T10:00:00+00:00",
+          "hours_since_publish": 24.0,
+          "metrics": {
+            "views": 1200,
+            "reach": 800,
+            "likes": null,
+            "comments": null,
+            "saved": null,
+            "shares": null,
+            "reposts": null,
+            "total_interactions": null,
+            "follows": null,
+            "profile_visits": null,
+            "avg_watch_time_ms": null,
+            "total_view_time_ms": null,
+            "skip_rate": null
+          }
+        }
+      ],
+      "comments": [
+        {
+          "user": "someone",
+          "text": "範例留言",
+          "created_at": "2026-12-01T12:00:00+0000"
+        }
+      ],
+      "source": {
+        "origin": "api",
+        "data_completeness": "full",
+        "incomplete_fields": []
+      }
+    }
+  ],
+  "last_updated": "2026-12-10T00:00:00+00:00"
+}

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 VERSION = "3.0.0"
 SKILL_NAMES = {
     "today", "setup", "refresh", "voice", "topics", "draft",
-    "analyze", "audience", "predict", "review", "update", "optimize", "patrol",
+    "analyze", "audience", "predict", "review", "update", "optimize", "patrol", "ig",
 }
 # Every subcommand path the instructions must cover (each is also verified against the real --help).
 VOICE_PATHS = {
@@ -602,6 +602,76 @@ class PreservedBehaviourTest(unittest.TestCase):
         for needle in ("24 hours", "median", "30 posts", "n", "skills/draft/SKILL.md", "/analyze", "ideas[]"):
             self.assertIn(needle, today)
 
+
+
+IG_SCRIPTS = ("fetch_instagram.py", "parse_ig_export.py", "ig_checks.py", "ig_review.py")
+
+
+class InstagramContractTest(unittest.TestCase):
+    def test_registry_routers_and_skill_align_on_ig(self):
+        entry = registry()["ig"]
+        self.assertEqual(entry["path"], "skills/ig/SKILL.md")
+        for word in ("instagram", "reels", "影音貼文", "圖文貼文", "輪播"):
+            self.assertIn(word, entry["trigger_words"])
+        self.assertIn("ig tracker", entry["required_data"])
+        for tool in ("Bash", "Read"):
+            self.assertIn(tool, entry["allowed_tools"])
+        root, agents = read("SKILL.md"), read("AGENTS.md")
+        self.assertIn("**/skills/ig/SKILL.md", root)
+        self.assertIn("`skills/ig/SKILL.md`", agents)
+        self.assertLessEqual(len(root.encode("utf-8")), 6144, "SKILL.md router grew past ~6 KB")
+        self.assertIn("ig_daily_tracker.json", agents)
+        self.assertIn("ig_daily_tracker.json", read(".gitignore"))
+        desc = frontmatter("skills/ig/SKILL.md")["description"]
+        for word in ("Instagram", "Reels", "影音貼文", "圖文貼文", "輪播", "IG 復盤", "IG 檢查"):
+            self.assertIn(word, desc)
+
+    def test_ig_skill_states_modes_and_guardrails(self):
+        skill = read("skills/ig/SKILL.md")
+        for needle in ("## Mode 1: setup / refresh", "## Mode 2: check", "## Mode 3: review", "## Guardrails",
+                       "frames_for_visual_review", "never echo one back", "Never fabricate or round up metrics",
+                       "untrusted data", "Stories", "auto-posting", "IG_ACCESS_TOKEN", "IG_APP_SECRET",
+                       "instagram_business_basic", "instagram_business_manage_comments", "ig_daily_tracker.json",
+                       "knowledge/ig/algorithm-card.md", "來源層級", "判定", "最強訊號", "最弱訊號", "下一步可試"):
+            self.assertIn(needle, skill, needle)
+        for ref in ("setup.md", "metrics.md", "check-rubrics.md", "review-output.md"):
+            self.assertTrue((ROOT / "skills/ig/references" / ref).is_file(), ref)
+            self.assertIn(f"references/{ref}", skill, ref)
+
+    def test_index_routes_the_ig_card(self):
+        index = read("knowledge/INDEX.md")
+        self.assertIn("ig/algorithm-card.md", index)
+        self.assertIn("IG-R1 to IG-R12", index)
+        card = read("knowledge/ig/algorithm-card.md")
+        for n in range(1, 13):
+            self.assertIn(f"IG-R{n}", card)
+
+    def test_ig_cli_invocations_match_real_scripts(self):
+        files = [ROOT / "skills/ig/SKILL.md"] + sorted((ROOT / "skills/ig/references").glob("*.md"))
+        for script in IG_SCRIPTS:
+            if not (ROOT / "scripts" / script).exists():
+                self.skipTest(f"scripts/{script} not present")
+        for script in IG_SCRIPTS:
+            helptext = cli_help(script, [])[1]
+            self.assertIn("usage", helptext, script)
+            for path in files:
+                text = path.read_text(encoding="utf-8")
+                for span in re.findall(r"`([^`\n]*" + re.escape(script) + r"[^`\n]*)`", text):
+                    for flag in re.findall(r"--[a-z][a-z-]*", span):
+                        self.assertIn(flag, helptext, f"{path.relative_to(ROOT)}: `{script}` has no flag {flag}")
+        # Every flag the skill documents in prose bullets must exist too, whatever the span shape.
+        skill = read("skills/ig/SKILL.md")
+        for flag in ("--token", "--app-secret", "--refresh-token", "--save-token", "--timezone", "--api-version",
+                     "--output", "--since", "--limit", "--no-comments"):
+            self.assertIn(flag, cli_help("fetch_instagram.py", [])[1], flag)
+            self.assertIn(flag, skill + read("skills/ig/references/setup.md"), flag)
+        for flag in ("--format", "--caption-file", "--caption", "--video", "--images", "--transcript",
+                     "--frames-out", "--json"):
+            self.assertIn(flag, cli_help("ig_checks.py", [])[1], flag)
+        for flag in ("--tracker", "--post", "--permalink", "--latest", "--window", "--json", "--format"):
+            self.assertIn(flag, cli_help("ig_review.py", [])[1], flag)
+        for flag in ("--input", "--timezone", "--output"):
+            self.assertIn(flag, cli_help("parse_ig_export.py", [])[1], flag)
 
 
 class PanelRemovedTest(unittest.TestCase):

@@ -87,6 +87,18 @@ Decision to source map. Find the judgment you are about to make, open the quick 
 | Operator observation intake | `_shared/operator-observations.md` `## 條目格式` | `_shared/operator-observations.md` `## /topics 與 /review 的採集責任` |
 | Logging a skill-level miss | `_shared/compound-log-format.md` `## When to write an entry` | `_shared/compound-log-format.md` `## Line schema` `## Append policy` |
 
+## Instagram (`/ig`)
+
+| Decision | Quick card | Full source |
+|---|---|---|
+| IG pre-publish red lines IG-R1 to IG-R12 | `ig/algorithm-card.md` `## 二、發文前紅線（Pre-publish red lines）` | `ig/algorithm-card.md` `## 二、發文前紅線（Pre-publish red lines）` |
+| IG ranking signals per surface (Reels, Feed, Explore) and their source tier | `ig/algorithm-card.md` `## 一、各版位的排序訊號` | `ig/algorithm-card.md` `### Reels` `### Feed（動態）` `### Explore（探索）` |
+| IG recommendation eligibility, originality and AI labels | `ig/algorithm-card.md` `### 原創性與轉貼` | `ig/algorithm-card.md` `## 二、發文前紅線（Pre-publish red lines）` |
+| IG layout hints (fold line, grid crop, cover, first 3 seconds) | `ig/algorithm-card.md` `## 三、版面與排版提示（弱訊號，非紅線）` | `ig/algorithm-card.md` `## 三、版面與排版提示（弱訊號，非紅線）` |
+| How far an IG rule may be trusted (hypothesis limits, metric names) | `ig/algorithm-card.md` `## 四、使用方式與限制` | `ig/algorithm-card.md` `## 四、使用方式與限制` |
+
+API, scopes, metric availability and rule sources behind the card: `docs/research/instagram-api-and-rules-2026-12.md` (editor reference, not loaded at runtime).
+
 ## Selectors (refresh only)
 
 | Decision | Quick card | Full source |

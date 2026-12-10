@@ -30,6 +30,7 @@ Pick one primary sub-skill from the user's intent, open the file, and follow it.
 | Patrol / 海巡 / reply to someone else's post | `skills/patrol/SKILL.md` |
 | 24-hour performance prediction | `skills/predict/SKILL.md` |
 | Post-publish review and prediction-vs-actual | `skills/review/SKILL.md` |
+| Instagram: connect or refresh own data, pre-publish check of a Reel / image / carousel, post-publish review (`ig_daily_tracker.json`; no stories, no auto-posting) | `skills/ig/SKILL.md` |
 | Check skill updates / update repo / weekly auto-update | `skills/update/SKILL.md` |
 | Optimize the skill itself from logged misses | `skills/optimize/SKILL.md` |
 
@@ -46,7 +47,7 @@ Personal AI agents (Muse and similar): be proactive. On first run, ask only for 
 
 ## User data (working directory, not necessarily the repo root)
 
-`threads_daily_tracker.json` (source of truth), `style_guide.md`, `concept_library.md`, `brand_voice.md`, `voice_authorship.json`, `voice_holdout.json`, `voice_pairs.jsonl`, `voice_rules.json`, `voice_mind.json`, `voice_seed.json`, `audience_labels.jsonl`, `audience_agents.json`, `audience_runs.jsonl`, `threads_workspace.json` (ideas, drafts, queue), `threads_freshness.log`, `threads_refresh.log`, companion archives (`posts_by_date.md`, `posts_by_topic.md`, `comments.md`, or Chinese-named equivalents). Derived cache lives under `compiled/` and never overrides the tracker; the full list is in `runtime.md`.
+`threads_daily_tracker.json` (source of truth), `ig_daily_tracker.json` (Instagram, written by `/ig`; separate from the Threads tracker), `style_guide.md`, `concept_library.md`, `brand_voice.md`, `voice_authorship.json`, `voice_holdout.json`, `voice_pairs.jsonl`, `voice_rules.json`, `voice_mind.json`, `voice_seed.json`, `audience_labels.jsonl`, `audience_agents.json`, `audience_runs.jsonl`, `threads_workspace.json` (ideas, drafts, queue), `threads_freshness.log`, `threads_refresh.log`, companion archives (`posts_by_date.md`, `posts_by_topic.md`, `comments.md`, or Chinese-named equivalents). Derived cache lives under `compiled/` and never overrides the tracker; the full list is in `runtime.md`.
 
 ## Core principles
 

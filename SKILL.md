@@ -28,6 +28,7 @@ Classify the request, then open exactly one sub-skill (a short sequence only whe
 - Patrol / 海巡 / reply to someone else's post / 幫我回這則 -> `**/skills/patrol/SKILL.md`
 - Predict 24-hour performance / expectation check / 預測 -> `**/skills/predict/SKILL.md`
 - Review actual performance / compare against prediction / 復盤 -> `**/skills/review/SKILL.md`
+- Instagram / IG / Reels / 影音貼文 / 圖文貼文 / 輪播 / IG 檢查 / IG 復盤 (own account; stories not supported) -> `**/skills/ig/SKILL.md`
 - Check skill updates / update this repo / weekly auto-update / 更新 skill -> `**/skills/update/SKILL.md`
 - Optimize the skill itself from logged misses / 優化 skill / 閉環 -> `**/skills/optimize/SKILL.md`
 
