@@ -15,7 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # ubuntu-latest (26.04) has no prebuilt 3.9; keep the README floor tested on 22.04.
+          - os: ubuntu-22.04
             python-version: "3.9"
           - os: ubuntu-latest
             python-version: "3.12"
