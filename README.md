@@ -1,3 +1,10 @@
+> **這是 bounce12340 的 fork。**
+> 上游：`akseolabs-seo/AK-Threads-booster`，同步基準 commit `a5114587e80ff1117457a16f03a130a2aea67722`（2026-12-10 核對時與上游內容相同）。
+> 本 fork 有本地客製化（Tsai 專用設定見 `profiles/bounce12340.md`）；更新策略：上游有新版時先看 diff，確認不衝突再合併，不要用上游直接覆蓋本地客製化。`/update` 的檢查對象是本 fork。
+>
+> **Tsai 專用第一階段（只啟用 5 個模組）：** `/setup` → `/voice` → `/draft` → `/analyze` → `/topics`。
+> `/predict`、`/review`、`/audience` 等數據健檢通過後再啟用；`/patrol` 每週 2–3 次、只針對已追蹤 / 高互動的 AI 圈帳號；`/today` 只在發文日跑。
+
 <div align="center">
 
 # AK體 3.0 · AK-Threads-Booster
@@ -27,7 +34,7 @@ Muse、Dots、Grok Bots 以及任何 Agent 都適用：讀完這段再複製任�
 | 版本 | 什麼時候選 | 裝什麼 |
 |---|---|---|
 | **完整版** | 你能執行 Python 3.9+，且安全限制允許安裝帶程式碼的 skill | 整個倉庫（`muse/` 資料夾可不裝） |
-| **純文字版** | 不能執行程式、安全限制不允許，或你不確定 | 只裝 [`muse/`](https://github.com/akseolabs-seo/AK-Threads-booster/tree/main/muse) 裡的檔案，或 [下載 zip](https://github.com/akseolabs-seo/AK-Threads-booster/releases/download/v3.0.0/ak-threads-booster-muse.zip)；全是 Markdown |
+| **純文字版** | 不能執行程式、安全限制不允許，或你不確定 | 只裝 [`muse/`](https://github.com/bounce12340/ak-threads-booster/tree/main/muse) 裡的檔案，或 [下載 zip](https://github.com/bounce12340/ak-threads-booster/archive/refs/heads/main.zip)；全是 Markdown |
 
 不要為了裝完整版去繞過安全限制。拿不到檔案就把 zip 連結交給主人下載。
 
@@ -89,6 +96,7 @@ flowchart LR
 - **正文零外連**：自動偵測正文連結，一鍵提醒抽到**第一則留言**或串文最後一則，保住停留時間（Spend Time）。
 - **1 個精準 Topic Tag ＋ 高資訊密度配圖**：吃進社群政策紅利，用截圖、對比表或現場照拉低 Scroll Past。
 - **24–36 小時慢熱接球＋數據回查**：預設只給 1 個最強開頭（喊換開頭才給備選），直接寫好現成第一則留言與 6–8h 自回短文，並在 **24–36 小時後主動回來抓實際數字跟你的中位數對照**，贏了或沒贏都老實講。
+> 保留語：以上為單一帳號的操作者假設，Meta 未逐項公布，效果不保證；詳見 `knowledge/algorithm.md` 的證據索引。
 
 ### 5. 零 API 門檻 ＋ 真實讀者虛擬群眾（`/audience`）
 - **免申請 Threads API**：全部交由個人 AI 直接抓取貼文與每則讀者留言，自動建立**留言者畫像特徵**（`audience_labels.jsonl`、`audience_agents.json`）。
@@ -100,9 +108,9 @@ flowchart LR
 
 ### Muse 使用者：下載純文字版
 
-[**下載 ak-threads-booster-muse.zip**](https://github.com/akseolabs-seo/AK-Threads-booster/releases/download/v3.0.0/ak-threads-booster-muse.zip)，傳給 Muse 並跟它說：「這是只有文字說明的 skill，解壓後放進你的 Skill 目錄，然後讀 `SKILL.md`。」
+[**下載 ak-threads-booster-muse.zip**](https://github.com/bounce12340/ak-threads-booster/archive/refs/heads/main.zip)，傳給 Muse 並跟它說：「這是只有文字說明的 skill，解壓後放進你的 Skill 目錄，然後讀 `SKILL.md`。」
 
-[![Muse downloads](https://img.shields.io/github/downloads/akseolabs-seo/AK-Threads-booster/v3.0.0/total?style=flat-square&label=muse%20downloads&color=111111)](https://github.com/akseolabs-seo/AK-Threads-booster/releases/download/v3.0.0/ak-threads-booster-muse.zip)
+（本 fork 沒有 release，下載計數徽章已移除；上面連結是本 fork main 分支的 archive。）
 
 純文字版只有 Markdown，沒有任何程式、不會自我更新（原始檔在 [`muse/`](muse/)）。字數、AI 味與口氣比對改由 Agent 自己判斷，精準度比完整版低。請傳 zip，不要貼倉庫網址：完整版含 Python 腳本，Muse 的安全檢查可能擋下。
 
@@ -111,13 +119,13 @@ flowchart LR
 直接把這個網址貼給你的 Agent，請它安裝這個 skill：
 
 ```text
-https://github.com/akseolabs-seo/AK-Threads-booster
+https://github.com/bounce12340/ak-threads-booster
 ```
 
 ### 手動安裝
 
 ```bash
-git clone https://github.com/akseolabs-seo/AK-Threads-booster.git
+git clone https://github.com/bounce12340/ak-threads-booster.git
 ```
 
 將資料夾放到你的 Agent 對應的 skill 目錄即可（支援 `SKILL.md`、`AGENTS.md` 與 `agents/openai.yaml` 自動探索）。  
