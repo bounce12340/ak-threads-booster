@@ -64,3 +64,19 @@ Legacy `token_mode` is ignored without error. It was removed because the questio
 ## Config conflict resolution
 
 If a skill's documented behavior contradicts the config schema in `runtime.md`, the schema wins; update the skill to match.
+
+---
+
+## Workflows
+
+### `muse/knowledge/` (text-only edition)
+
+`muse/knowledge/` is a generated copy of files from `knowledge/` and `knowledge/_shared/` (plus `knowledge/cards/*-card.md`) for agents that can only read text. **`knowledge/` is the source of truth. Edit `knowledge/`, then run `python scripts/sync_muse.py`; never edit a managed muse file by hand.** The script applies the explicit `REWRITE_RULES` in `scripts/sync_muse.py` (flatten `_shared/` paths, drop `post_checks.py` pointers, replace `voice.py` references with "the voice card"). Add a new rule there, with a test, if a new script reference needs the same treatment. `--check` prints a unified diff and exits 1 when a muse file is stale; CI and `scripts/tests/test_sync_muse.py` run it. Files in `muse/knowledge/` with no entry in `SOURCE_MAP` are reported as unmanaged and left alone.
+
+### CI
+
+`.github/workflows/tests.yml` runs `python -m pytest -q scripts/tests` and `python scripts/sync_muse.py --check` on push and pull request (Ubuntu with Python 3.9 and 3.12, Windows with 3.12 for the cp950 handling). Local equivalent: `pip install -r scripts/requirements.txt -r requirements-dev.txt`.
+
+### Skill updates (`scripts/check_skill_update.py`)
+
+Default target is the newest `vX.Y.Z` release tag on the remote, so unreleased pushes are never executed by an auto-update. Cut a release by pushing a semver tag. `--apply --validate` checks the target out into a temporary `git worktree`, runs `scripts/tests` there (pytest, else unittest), and only fast-forwards if they pass; the worktree is always removed. `--branch-head` is an explicit opt-in for unreleased branch commits. A remote with no release tags reports `no_release_tags` and changes nothing. Guarantees unchanged: never stash, reset, rebase or overwrite; clean tree required; fast-forward only.

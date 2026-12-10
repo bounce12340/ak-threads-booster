@@ -3,7 +3,7 @@
 AK-Threads-Booster: Parse Meta account data export into tracker format.
 
 Usage:
-    python parse_export.py --input /path/to/export/folder [--output threads_daily_tracker.json]
+    python parse_export.py --input /path/to/export/folder [--output threads_daily_tracker.json] [--timezone Asia/Taipei]
 
 How to get your Meta data export:
     1. Go to https://accountscenter.meta.com/info_and_permissions/dyi/
@@ -32,6 +32,13 @@ from _atomic import (  # noqa: E402  (post-sys.path)
     atomic_write_json,
     configure_utf8_stdout,
     post_sort_key,
+)
+from _textutil import count_words  # noqa: E402,F401
+from _timeutil import (  # noqa: E402
+    describe_timezone,
+    parse_timestamp,
+    posting_time_slot,
+    resolve_timezone,
 )
 
 try:
@@ -107,8 +114,8 @@ def decode_meta_text(text: str) -> str:
         return text
 
 
-def parse_json_export(file_path: str) -> list:
-    """Parse JSON format Meta data export."""
+def parse_json_export(file_path: str, tz=None) -> list:
+    """Parse JSON format Meta data export (``tz`` buckets posting times)."""
     with open(file_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -143,7 +150,7 @@ def parse_json_export(file_path: str) -> list:
         return []
 
     for item in threads_data:
-        post = extract_post_from_json(item)
+        post = extract_post_from_json(item, tz)
         if post:
             posts.append(post)
 
@@ -224,7 +231,7 @@ def build_review_state() -> dict:
     }
 
 
-def extract_post_from_json(item: dict) -> Optional[dict]:
+def extract_post_from_json(item: dict, tz=None) -> Optional[dict]:
     """Extract a post from a single JSON item in Meta export."""
     # Try to find the text content
     text = ""
@@ -285,7 +292,7 @@ def extract_post_from_json(item: dict) -> Optional[dict]:
         "emotional_arc": None,
         "word_count": count_words(text),
         "paragraph_count": count_paragraphs(text),
-        "posting_time_slot": build_posting_time_slot(timestamp),
+        "posting_time_slot": build_posting_time_slot(timestamp, tz),
         "algorithm_signals": build_algorithm_signals(),
         "psychology_signals": build_psychology_signals(),
         "metrics": {
@@ -343,11 +350,6 @@ def classify_content_type(text: str) -> str:
     return "opinion"
 
 
-def count_words(text: str) -> int:
-    """Estimate word count from whitespace-separated tokens."""
-    return len(text.split()) if text else 0
-
-
 def count_paragraphs(text: str) -> int:
     """Count non-empty paragraphs."""
     if not text:
@@ -355,27 +357,9 @@ def count_paragraphs(text: str) -> int:
     return len([chunk for chunk in text.splitlines() if chunk.strip()])
 
 
-def build_posting_time_slot(timestamp: str) -> Optional[str]:
-    """Convert an ISO timestamp into a coarse posting-time bucket."""
-    if not timestamp:
-        return None
-
-    try:
-        dt = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
-    except ValueError:
-        return None
-
-    hour = dt.hour
-    if hour < 6:
-        window = "00:00-05:59"
-    elif hour < 12:
-        window = "06:00-11:59"
-    elif hour < 18:
-        window = "12:00-17:59"
-    else:
-        window = "18:00-23:59"
-
-    return f"{dt.strftime('%a')} {window}"
+def build_posting_time_slot(timestamp: str, tz=None) -> Optional[str]:
+    """Convert an ISO timestamp into a coarse posting-time bucket in ``tz``."""
+    return posting_time_slot(timestamp, tz)
 
 
 class ThreadsHTMLParser(HTMLParser):
@@ -422,8 +406,8 @@ class ThreadsHTMLParser(HTMLParser):
             self.current_timestamp = data.strip()
 
 
-def parse_html_export(file_path: str) -> list:
-    """Parse HTML format Meta data export."""
+def parse_html_export(file_path: str, tz=None) -> list:
+    """Parse HTML format Meta data export (``tz`` buckets posting times)."""
     with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
@@ -450,7 +434,7 @@ def parse_html_export(file_path: str) -> list:
             "emotional_arc": None,
             "word_count": count_words(text),
             "paragraph_count": count_paragraphs(text),
-            "posting_time_slot": build_posting_time_slot(item.get("timestamp", "")),
+            "posting_time_slot": build_posting_time_slot(item.get("timestamp", ""), tz),
             "algorithm_signals": build_algorithm_signals(),
             "psychology_signals": build_psychology_signals(),
             "metrics": {
@@ -479,8 +463,13 @@ def parse_html_export(file_path: str) -> list:
     return posts
 
 
-def build_tracker(posts: list) -> dict:
-    """Build the standard tracker JSON."""
+def build_tracker(posts: list, tz_name: Optional[str] = None) -> dict:
+    """Build the standard tracker JSON.
+
+    ``tz_name`` (IANA) is recorded as ``account.timezone``; the posts' slots
+    must already have been bucketed in that zone by the parse step.
+    """
+    tz_name, _, _ = resolve_timezone(tz_name)
     # Sort by date, newest first.
     # ISO strings with mixed offsets compare wrong lexicographically —
     # use the timezone-aware key from _atomic.
@@ -490,7 +479,7 @@ def build_tracker(posts: list) -> dict:
         "account": {
             "handle": "",
             "source": "export",
-            "timezone": "UTC",
+            "timezone": tz_name,
         },
         "posts": posts,
         "last_updated": datetime.now(timezone.utc).isoformat(),
@@ -512,7 +501,21 @@ def main():
         default="threads_daily_tracker.json",
         help="Output file path (default: threads_daily_tracker.json)",
     )
+    parser.add_argument(
+        "--timezone",
+        default="",
+        help=(
+            "IANA timezone for posting-time buckets, e.g. Asia/Taipei "
+            "(default: $THREADS_TIMEZONE, else the system timezone, else UTC)"
+        ),
+    )
     args = parser.parse_args()
+
+    try:
+        tz_name, tz, tz_source = resolve_timezone(args.timezone)
+    except ValueError as exc:
+        parser.error(str(exc))
+    print(describe_timezone(tz_name, tz_source))
 
     input_path = args.input
 
@@ -540,9 +543,9 @@ def main():
     print(f"[2/3] Parsing {file_info['format'].upper()} export...")
 
     if file_info["format"] == "json":
-        posts = parse_json_export(file_info["posts_file"])
+        posts = parse_json_export(file_info["posts_file"], tz)
     else:
-        posts = parse_html_export(file_info["posts_file"])
+        posts = parse_html_export(file_info["posts_file"], tz)
 
     if not posts:
         print("Error: No posts found in the export file.")
@@ -552,7 +555,7 @@ def main():
     print(f"  Found {len(posts)} posts")
 
     print("[3/3] Building tracker...")
-    tracker = build_tracker(posts)
+    tracker = build_tracker(posts, tz_name)
 
     # Backup + atomic rename per templates/FAILSAFE.md. If --output
     # points at an existing tracker, the user's data is backed up to

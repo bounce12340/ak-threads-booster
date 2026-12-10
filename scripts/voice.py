@@ -25,6 +25,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _atomic import configure_utf8_stdout  # noqa: E402
 from voice_engine import api  # noqa: E402
 
+
+def _write_text_lf(path, text):
+    # Path.write_text(newline=...) only exists on Python 3.10+; README promises 3.9.
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
 TRACKER_NAME = "threads_daily_tracker.json"
 
 
@@ -215,7 +221,7 @@ def cmd_agent_pack(a, tracker, kw):
     body = out["markdown"] if a.format == "md" else json.dumps({k: v for k, v in out.items() if k != "markdown"},
                                                               ensure_ascii=False, indent=2)
     if a.out:
-        Path(a.out).write_text(body, encoding="utf-8", newline="\n")
+        _write_text_lf(Path(a.out), body)
         print(f"agent pack written: {a.out} ({len(body)} chars, basis={out['basis']}, posts={out['posts_count']})")
     else:
         print(body)

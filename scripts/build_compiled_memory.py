@@ -37,12 +37,20 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _atomic import configure_utf8_stdout  # noqa: E402
+from _textutil import count_words as shared_count_words  # noqa: E402
+from _timeutil import parse_timestamp  # noqa: E402
 from _post_features import (  # noqa: E402
     engagement_score as shared_engagement_score,
     metric as shared_metric,
     post_text as shared_post_text,
     tracker_posts,
 )
+
+
+def _write_text_lf(path, text):
+    # Path.write_text(newline=...) only exists on Python 3.10+; README promises 3.9.
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
 
 try:
     from voice_engine import api as voice_api
@@ -60,19 +68,10 @@ except ModuleNotFoundError:
     from scripts.build_signal_overrides import write_outputs as write_signal_override_outputs
 
 
-WORD_RE = re.compile(r"[A-Za-z0-9_\-\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0e00-\u0e7f]+")
-
-
 def parse_iso(value: Optional[str]) -> Optional[datetime]:
-    if not value:
-        return None
-    try:
-        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=timezone.utc)
-        return parsed
-    except ValueError:
-        return None
+    # Shared parser: also accepts the Threads API's `+0000` offsets, which
+    # datetime.fromisoformat rejects before Python 3.11.
+    return parse_timestamp(value, assume_utc=True)
 
 
 def sort_key(post: Dict[str, Any]) -> datetime:
@@ -84,7 +83,7 @@ def post_text(post: Dict[str, Any]) -> str:
 
 
 def word_count(text: str) -> int:
-    return len(WORD_RE.findall(text))
+    return shared_count_words(text)
 
 
 def paragraph_count(text: str) -> int:
@@ -308,7 +307,9 @@ def post_feature_row(post: Dict[str, Any]) -> Dict[str, Any]:
         "hook_type": post.get("hook_type"),
         "ending_type": post.get("ending_type"),
         "emotional_arc": post.get("emotional_arc"),
-        "word_count": post.get("word_count") or word_count(text),
+        # Recompute from text: stored values written by older fetch scripts
+        # counted a whole Chinese post as 1-3 words (str.split()).
+        "word_count": word_count(text) if text else (post.get("word_count") or 0),
         "paragraph_count": post.get("paragraph_count") or paragraph_count(text),
         "topics": post.get("topics") or [],
         "semantic_cluster": cluster,
@@ -974,23 +975,15 @@ def write_outputs(tracker_path: Path, output_dir: Path) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     meta = shared_meta(tracker_path, posts)
 
-    (output_dir / "account_wiki.md").write_text(render_account_wiki(meta, posts), encoding="utf-8", newline="\n")
-    (output_dir / "account_state.md").write_text(render_account_state(meta, posts), encoding="utf-8", newline="\n")
-    (output_dir / "personal_signal_memory.md").write_text(render_personal_signal_memory(meta, posts), encoding="utf-8", newline="\n")
-    (output_dir / "next_move_queue.md").write_text(render_next_move_queue(meta, posts), encoding="utf-8", newline="\n")
+    _write_text_lf(output_dir / "account_wiki.md", render_account_wiki(meta, posts))
+    _write_text_lf(output_dir / "account_state.md", render_account_state(meta, posts))
+    _write_text_lf(output_dir / "personal_signal_memory.md", render_personal_signal_memory(meta, posts))
+    _write_text_lf(output_dir / "next_move_queue.md", render_next_move_queue(meta, posts))
     write_jsonl(output_dir / "post_feature_index.jsonl", meta, posts)
-    (output_dir / "cluster_wiki.json").write_text(
-        json.dumps(build_cluster_wiki(meta, posts), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    (output_dir / "recent_window.md").write_text(render_recent_window(meta, posts), encoding="utf-8", newline="\n")
+    _write_text_lf(output_dir / "cluster_wiki.json", json.dumps(build_cluster_wiki(meta, posts), ensure_ascii=False, indent=2) + "\n")
+    _write_text_lf(output_dir / "recent_window.md", render_recent_window(meta, posts))
     voice_api.build(tracker_path, out_dir=output_dir)
-    (output_dir / "audience_summary.json").write_text(
-        json.dumps(audience_api.summary(tracker_path, data_root=tracker_path.parent), ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    _write_text_lf(output_dir / "audience_summary.json", json.dumps(audience_api.summary(tracker_path, data_root=tracker_path.parent), ensure_ascii=False, indent=2) + "\n")
     write_signal_override_outputs(tracker_path, output_dir)
 
 
