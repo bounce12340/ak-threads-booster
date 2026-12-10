@@ -1,4 +1,4 @@
-schema_version: "2.1.0"
+schema_version: "3.0.0"
 updated_at: "2026-12-10"
 purpose: "Self-describing sub-skill registry for AK-Threads-Booster routing."
 reason: "Routing metadata should have one machine-readable home as sub-skill capabilities grow."
