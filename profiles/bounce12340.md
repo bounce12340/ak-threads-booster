@@ -1,6 +1,6 @@
 # Tsai 專用設定 — @bounce12340
 
-> Fork 客製化檔（bounce12340/ak-threads-booster，`mula/tsai-optimized` 分支，PR 未合併）。
+> Fork 客製化檔（bounce12340/ak-threads-booster）。PR #3 已合併到 main（`mula/tsai-optimized`，merge commit `f272f73a`）；PR #4 的 CHANGELOG 補充也已合併（merge commit `f0c9988c`）。
 > 這是唯一新增的 Tsai 專屬檔案：上游檔案盡量不散改，方便日後跟上游同步。
 > 同步基準：上游 `akseolabs-seo/AK-Threads-booster` commit `a5114587e80ff1117457a16f03a130a2aea67722`（2026-12-10 核對時 fork 與上游內容相同）。
 
