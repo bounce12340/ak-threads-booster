@@ -49,3 +49,8 @@ by_slug.pkl
 posts_raw.json
 voice_seed.json
 threads_workspace.json
+
+# Saved Threads tokens (fetch_threads.py / update_snapshots.py --save-token)
+*.token
+.threads_token*
+threads_token*

@@ -28,6 +28,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _atomic import atomic_write_json, configure_utf8_stdout  # noqa: E402
+from _timeutil import parse_timestamp  # noqa: E402
 
 
 WORD_RE = re.compile(r"[a-z0-9][a-z0-9_+-]{1,}")
@@ -67,12 +68,8 @@ def save_tracker(tracker_path: str, tracker: dict) -> None:
 
 
 def parse_iso_datetime(timestamp: str) -> Optional[datetime]:
-    if not timestamp:
-        return None
-    try:
-        return datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
-    except ValueError:
-        return None
+    # Shared parser handles the Threads API's `+0000` offsets on Python 3.9/3.10.
+    return parse_timestamp(timestamp)
 
 
 def normalize_text(text: str) -> str:

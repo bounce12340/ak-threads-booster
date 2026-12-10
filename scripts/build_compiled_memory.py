@@ -37,6 +37,8 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _atomic import configure_utf8_stdout  # noqa: E402
+from _textutil import count_words as shared_count_words  # noqa: E402
+from _timeutil import parse_timestamp  # noqa: E402
 from _post_features import (  # noqa: E402
     engagement_score as shared_engagement_score,
     metric as shared_metric,
@@ -60,19 +62,10 @@ except ModuleNotFoundError:
     from scripts.build_signal_overrides import write_outputs as write_signal_override_outputs
 
 
-WORD_RE = re.compile(r"[A-Za-z0-9_\-\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0e00-\u0e7f]+")
-
-
 def parse_iso(value: Optional[str]) -> Optional[datetime]:
-    if not value:
-        return None
-    try:
-        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=timezone.utc)
-        return parsed
-    except ValueError:
-        return None
+    # Shared parser: also accepts the Threads API's `+0000` offsets, which
+    # datetime.fromisoformat rejects before Python 3.11.
+    return parse_timestamp(value, assume_utc=True)
 
 
 def sort_key(post: Dict[str, Any]) -> datetime:
@@ -84,7 +77,7 @@ def post_text(post: Dict[str, Any]) -> str:
 
 
 def word_count(text: str) -> int:
-    return len(WORD_RE.findall(text))
+    return shared_count_words(text)
 
 
 def paragraph_count(text: str) -> int:
@@ -308,7 +301,9 @@ def post_feature_row(post: Dict[str, Any]) -> Dict[str, Any]:
         "hook_type": post.get("hook_type"),
         "ending_type": post.get("ending_type"),
         "emotional_arc": post.get("emotional_arc"),
-        "word_count": post.get("word_count") or word_count(text),
+        # Recompute from text: stored values written by older fetch scripts
+        # counted a whole Chinese post as 1-3 words (str.split()).
+        "word_count": word_count(text) if text else (post.get("word_count") or 0),
         "paragraph_count": post.get("paragraph_count") or paragraph_count(text),
         "topics": post.get("topics") or [],
         "semantic_cluster": cluster,

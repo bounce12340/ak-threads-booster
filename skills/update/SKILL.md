@@ -9,9 +9,12 @@ allowed-tools: Read, Grep, Glob, Bash
 
 Check whether AK-Threads-Booster has a newer version, update the local repo, or install an opt-in weekly checker. Repository: `https://github.com/akseolabs-seo/AK-Threads-booster`. Updating the skill code is separate from `/refresh`, which updates Threads data.
 
+By default the updater targets the newest **release tag** (`vX.Y.Z`) on the remote, not the branch head, so unreleased upstream commits are never pulled or executed. With `--apply --validate` it checks the target out into a temporary git worktree and runs `scripts/tests` there; only if they pass is the local repo fast-forwarded. `--branch-head` (explicit opt-in, with `--branch`) targets unreleased branch commits instead; use it only when the user explicitly asks for the development version.
+
 ## Safety rules
 
 - Never reset, rebase, stash, checkout over, or discard local files. Never overwrite a dirty working tree.
+- Never use `--branch-head` unless the user explicitly asks for unreleased commits; never add it to the weekly automation.
 - Apply only when the repo is clean and the upstream update can fast-forward. Local-only commits, untracked or uncommitted files, or conflicts: stop and report the blocker.
 
 ## Intents
@@ -25,10 +28,10 @@ Check whether AK-Threads-Booster has a newer version, update the local repo, or 
 
 ## Steps
 
-1. **Check** (from the repo root): `python scripts/check_skill_update.py --remote origin --branch main`. `up_to_date`: nothing to do. `update_available`: ask whether to apply. `blocked_*`: do not apply; report blockers and the safest next step.
-2. **Apply:** `python scripts/check_skill_update.py --remote origin --branch main --apply --validate`. Summarize status, commits pulled, changed files, validation results, current git status. After a `blocked_*` status try no other git strategy without the user's explicit instruction.
+1. **Check** (from the repo root): `python scripts/check_skill_update.py --remote origin`. `up_to_date`: nothing to do. `no_release_tags`: the remote has no `vX.Y.Z` tag, nothing changed; tell the user and offer `--branch-head` only if they want unreleased commits. `update_available`: ask whether to apply. `blocked_*`: do not apply; report blockers and the safest next step.
+2. **Apply:** `python scripts/check_skill_update.py --remote origin --apply --validate`. Summarize status, release tag, commits pulled, changed files, validation results, current git status. `blocked_validation_failed` means the new release failed its tests in the temporary worktree and the local repo was not changed; report the test tail. After a `blocked_*` status try no other git strategy without the user's explicit instruction.
 3. **Offer (once per run):** after a successful check or update ask "要不要順手開啟每週自動檢查 AK-Threads-Booster 更新？它只會在本地 repo 乾淨且可 fast-forward 時更新；有本地修改、衝突或 local commits 就停下回報，不會覆蓋你的東西。" On no, do not ask again this run. Never install by default. Headless: do not install; report that auto-update needs explicit opt-in.
-4. **Weekly automation** (only on an explicit yes, in an environment with an automation tool): name `AK-Threads weekly GitHub update check`, workspace = this repo, local environment, weekly Monday 09:00 local time unless the user asks otherwise. Prompt: "Check the local AK-Threads-Booster repository against https://github.com/akseolabs-seo/AK-Threads-booster once. Run `python scripts/check_skill_update.py --remote origin --branch main --apply --validate` from the repository root. If the script reports `updated`, summarize pulled commits, changed files, validation results and git status. If `up_to_date`, say so. If any `blocked_*` status, do not reset, rebase, stash or overwrite files; report the blocker, dirty files or local commits, and the safest next step. Preserve all local user changes." Without an automation tool, say so and give the one-time check command.
+4. **Weekly automation** (only on an explicit yes, in an environment with an automation tool): name `AK-Threads weekly GitHub update check`, workspace = this repo, local environment, weekly Monday 09:00 local time unless the user asks otherwise. Prompt: "Check the local AK-Threads-Booster repository against https://github.com/akseolabs-seo/AK-Threads-booster once. Run `python scripts/check_skill_update.py --remote origin --apply --validate` from the repository root. If the script reports `updated`, summarize pulled commits, changed files, validation results and git status. If `up_to_date`, say so. If any `blocked_*` status, do not reset, rebase, stash or overwrite files; report the blocker, dirty files or local commits, and the safest next step. Preserve all local user changes." Without an automation tool, say so and give the one-time check command.
 5. **Existing automations:** before creating one, look for a matching name or prompt and update it instead of duplicating. Delete only a matching AK-Threads update automation, never unrelated reminders.
 
 ## Output shape

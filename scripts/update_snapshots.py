@@ -25,9 +25,9 @@ import argparse
 import json
 import os
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 
 # Make sibling scripts importable regardless of cwd.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -37,10 +37,10 @@ from _atomic import (  # noqa: E402  (post-sys.path)
     configure_utf8_stdout,
     post_sort_key,
 )
+from _timeutil import describe_timezone, resolve_timezone  # noqa: E402
 
 try:
     from fetch_threads import (
-        RATE_LIMIT_DELAY,
         build_algorithm_signals,
         build_metric_snapshot,
         build_posting_time_slot,
@@ -49,7 +49,9 @@ try:
         classify_content_type,
         count_paragraphs,
         count_words,
-        exchange_long_lived_token,
+        exchange_long_lived_token_info,
+        print_incomplete_summary,
+        save_token,
         fetch_all_threads,
         fetch_thread_insights,
         fetch_thread_replies,
@@ -94,16 +96,22 @@ def save_tracker(tracker_path: str, tracker: dict) -> None:
     atomic_write_json(tracker_path, tracker, backup=True, keep=5)
 
 
-def build_new_post_entry(thread: dict, token: str) -> dict:
-    """Build a full v1 post entry for a post that isn't yet in the tracker."""
+def build_new_post_entry(
+    thread: dict, token: str, tz=None, issues: Optional[list] = None
+) -> dict:
+    """Build a full v1 post entry for a post that isn't yet in the tracker.
+
+    ``tz`` is the tracker's account timezone (tzinfo) for the posting slot.
+    """
     thread_id = thread["id"]
     text = thread.get("text", "")
     created_at = thread.get("timestamp", "")
 
-    time.sleep(RATE_LIMIT_DELAY)
-    metrics = fetch_thread_insights(thread_id, token)
-    time.sleep(RATE_LIMIT_DELAY)
-    replies = fetch_thread_replies(thread_id, token)
+    before = len(issues) if issues is not None else 0
+    local_issues = issues if issues is not None else []
+    metrics = fetch_thread_insights(thread_id, token, issues=local_issues)
+    replies = fetch_thread_replies(thread_id, token, issues=local_issues)
+    post_issues = sorted({i["kind"] for i in local_issues[before:]})
 
     snapshot_metrics = {
         "views": metrics.get("views", 0),
@@ -114,7 +122,7 @@ def build_new_post_entry(thread: dict, token: str) -> dict:
         "shares": 0,
     }
 
-    return {
+    entry = {
         "id": thread_id,
         "text": text,
         "created_at": created_at,
@@ -128,7 +136,7 @@ def build_new_post_entry(thread: dict, token: str) -> dict:
         "emotional_arc": None,
         "word_count": count_words(text),
         "paragraph_count": count_paragraphs(text),
-        "posting_time_slot": build_posting_time_slot(created_at),
+        "posting_time_slot": build_posting_time_slot(created_at, tz),
         "algorithm_signals": build_algorithm_signals(),
         "psychology_signals": build_psychology_signals(),
         "metrics": snapshot_metrics,
@@ -139,12 +147,15 @@ def build_new_post_entry(thread: dict, token: str) -> dict:
         "comments": replies,
         "source": {
             "import_path": "api-delta",
-            "data_completeness": "full",
+            "data_completeness": "partial" if post_issues else "full",
         },
     }
+    if post_issues:
+        entry["source"]["incomplete_fields"] = post_issues
+    return entry
 
 
-def ingest_new_posts(tracker: dict, token: str) -> int:
+def ingest_new_posts(tracker: dict, token: str, tz=None, issues: Optional[list] = None) -> int:
     """Fetch the full thread list and append any posts not yet in the tracker.
 
     Returns the number of newly inserted posts.
@@ -161,7 +172,7 @@ def ingest_new_posts(tracker: dict, token: str) -> int:
 
     print(f"  Found {len(new_threads)} new post(s); fetching full data...")
     for thread in new_threads:
-        entry = build_new_post_entry(thread, token)
+        entry = build_new_post_entry(thread, token, tz, issues)
         tracker.setdefault("posts", []).insert(0, entry)
 
     # Re-sort newest-first on created_at so the tracker stays ordered.
@@ -171,7 +182,7 @@ def ingest_new_posts(tracker: dict, token: str) -> int:
     return len(new_threads)
 
 
-def select_posts(posts: list, post_ids: list[str], recent: int, update_all: bool) -> list:
+def select_posts(posts: list, post_ids: "list[str]", recent: int, update_all: bool) -> list:
     """Select which posts should be refreshed."""
     if post_ids:
         wanted = set(post_ids)
@@ -228,12 +239,12 @@ def append_snapshot(post: dict, snapshot: dict) -> None:
     snapshots.append(snapshot)
 
 
-def refresh_post(post: dict, token: str, update_comments: bool) -> None:
+def refresh_post(post: dict, token: str, update_comments: bool, issues: Optional[list] = None) -> None:
     """Refresh a single post from the Threads API."""
     ensure_extended_fields(post)
     post_id = str(post.get("id", ""))
     created_at = post.get("created_at", "")
-    metrics = fetch_thread_insights(post_id, token)
+    metrics = fetch_thread_insights(post_id, token, issues=issues)
 
     snapshot_metrics = {
         "views": metrics.get("views", 0),
@@ -251,8 +262,13 @@ def refresh_post(post: dict, token: str, update_comments: bool) -> None:
     update_performance_windows(post, snapshot)
 
     if update_comments:
-        time.sleep(RATE_LIMIT_DELAY)
-        post["comments"] = fetch_thread_replies(post_id, token)
+        local_issues: list = []
+        replies = fetch_thread_replies(post_id, token, issues=local_issues)
+        if issues is not None:
+            issues.extend(local_issues)
+        # A failed fetch must not wipe comments we already have stored.
+        if not (local_issues and not replies and post.get("comments")):
+            post["comments"] = replies
 
 
 def main() -> None:
@@ -303,6 +319,21 @@ def main() -> None:
         help="Also fetch and insert any new posts not yet in the tracker (daily-refresh mode)",
     )
     parser.add_argument(
+        "--timezone",
+        default="",
+        help=(
+            "IANA timezone for posting-time buckets of newly ingested posts. "
+            "Default: the tracker's account.timezone, else $THREADS_TIMEZONE, "
+            "else the system timezone, else UTC"
+        ),
+    )
+    parser.add_argument(
+        "--save-token",
+        metavar="PATH",
+        default="",
+        help="After a long-lived token exchange, write the token to PATH (mode 0600). Opt-in.",
+    )
+    parser.add_argument(
         "--backup",
         action="store_true",
         help=(
@@ -319,7 +350,9 @@ def main() -> None:
     token = args.token
     if args.app_secret:
         print("[1/4] Exchanging for long-lived token...")
-        token = exchange_long_lived_token(token, args.app_secret)
+        token, expires_at = exchange_long_lived_token_info(token, args.app_secret)
+        if args.save_token:
+            save_token(args.save_token, token, expires_at)
     else:
         print("[1/4] Using provided token (skip long-lived exchange)")
 
@@ -330,10 +363,31 @@ def main() -> None:
         print("Error: tracker posts field is not an array")
         sys.exit(1)
 
+    # Honor the tracker's own timezone so slots stay consistent with the
+    # existing posts; --timezone overrides it explicitly.
+    account = tracker.setdefault("account", {})
+    if not isinstance(account, dict):
+        account = tracker["account"] = {}
+    stored_tz = account.get("timezone") if isinstance(account.get("timezone"), str) else ""
+    try:
+        tz_name, tz, tz_source = resolve_timezone(args.timezone or stored_tz)
+    except ValueError as exc:
+        if args.timezone:
+            parser.error(str(exc))
+        print(f"  Warning: tracker account.timezone is invalid ({exc}); falling back")
+        stored_tz = ""
+        tz_name, tz, tz_source = resolve_timezone(None)
+    if not args.timezone and stored_tz:
+        tz_source = "tracker account.timezone"
+    if args.timezone or not stored_tz:
+        account["timezone"] = tz_name
+    print(describe_timezone(tz_name, tz_source))
+
+    issues: list = []
     new_post_count = 0
     if args.include_new_posts:
         print("[3/5] Checking for new posts via API...")
-        new_post_count = ingest_new_posts(tracker, token)
+        new_post_count = ingest_new_posts(tracker, token, tz, issues)
         posts = tracker.get("posts", [])
     else:
         print("[3/5] Skipping new-post discovery (pass --include-new-posts to enable)")
@@ -352,8 +406,7 @@ def main() -> None:
         post_id = str(post.get("id", ""))
         summary = post.get("text", "")[:40].replace("\n", " ")
         print(f"  [{idx}/{len(selected_posts)}] {post_id}: {summary}...")
-        refresh_post(post, token, update_comments=args.update_comments)
-        time.sleep(RATE_LIMIT_DELAY)
+        refresh_post(post, token, update_comments=args.update_comments, issues=issues)
 
     tracker["last_updated"] = datetime.now(timezone.utc).isoformat()
 
@@ -363,6 +416,7 @@ def main() -> None:
         f"Done. Refreshed {len(selected_posts)} post(s)"
         f"{f', ingested {new_post_count} new' if new_post_count else ''} in {args.tracker}"
     )
+    print_incomplete_summary(issues)
 
 
 if __name__ == "__main__":

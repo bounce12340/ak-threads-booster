@@ -30,6 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from _atomic import configure_utf8_stdout  # noqa: E402
 from _post_features import tracker_posts  # noqa: E402
+from _timeutil import parse_timestamp  # noqa: E402
 from typing import Any, Dict, List, Optional, Tuple
 
 
@@ -61,10 +62,8 @@ def parse_iso(s: Optional[str]) -> Optional[datetime]:
             return dt
         except ValueError:
             continue
-    try:
-        return datetime.fromisoformat(s.replace("Z", "+00:00"))
-    except ValueError:
-        return None
+    # Shared parser handles `+0000` offsets that fromisoformat rejects < 3.11.
+    return parse_timestamp(s)
 
 
 def fmt_dt(dt: Optional[datetime]) -> str:

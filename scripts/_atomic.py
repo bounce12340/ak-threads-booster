@@ -28,6 +28,11 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+
+try:
+    from _timeutil import parse_timestamp
+except ImportError:  # imported as scripts._atomic without scripts/ on sys.path
+    from scripts._timeutil import parse_timestamp
 from typing import Any, List, Optional, Union
 
 
@@ -180,13 +185,10 @@ def parse_iso_or_min(value: Any) -> datetime:
     """
     if not value:
         return datetime.min.replace(tzinfo=timezone.utc)
-    try:
-        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=timezone.utc)
-        return parsed
-    except (TypeError, ValueError):
-        return datetime.min.replace(tzinfo=timezone.utc)
+    # Shared parser: handles Z, `+0000` (Threads API) and `+00:00`; the stdlib
+    # fromisoformat rejects `+0000` before Python 3.11.
+    parsed = parse_timestamp(value, assume_utc=True)
+    return parsed if parsed is not None else datetime.min.replace(tzinfo=timezone.utc)
 
 
 def post_sort_key(post: dict) -> datetime:
