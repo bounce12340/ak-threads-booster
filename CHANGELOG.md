@@ -2,6 +2,14 @@
 
 What changed in AK體, in plain language.
 
+## Fork 變更 — bounce12340（2026-12-10，未發布）
+
+這是 `bounce12340/ak-threads-booster` 的 fork 客製化紀錄，同步基準為上游 `akseolabs-seo/AK-Threads-booster` commit `a5114587e80ff1117457a16f03a130a2aea67722`。
+
+- PR #3 已合併（分支 `mula/tsai-optimized`，commit `38b067c2`，merge commit `f272f73a`）：README 加 fork 聲明、安裝與 clone 連結改成此 fork、新增「Tsai 專用第一階段」一節；`skills/update/SKILL.md` 檢查對象改成此 fork；新增 `profiles/bounce12340.md`；`skills/registry.yaml` 的 `schema_version` 由 `2.1.0` 修正為 `3.0.0`。
+- `profiles/bounce12340.md`：`author_mention: off`、預設不代發、第一階段只啟用 `/setup` → `/voice` → `/draft` → `/analyze` → `/topics`；`/predict`、`/review`、`/audience` 等數據健檢通過後再啟用；`/patrol` 每週 2–3 次、`/today` 只在發文日跑。
+- P0 腳本核對結果：經 raw 檔逐一核對，疑似未定義變數（`W_TOPIC`、`n_labelled`、`METRIC_NAMES` 等）均不屬實，不是程式 bug，故未改腳本；YAML frontmatter 經核對本來就是標準格式，故未改。
+
 ## 3.0.0 — 2026-12-10 — 為 Muse 等個人 AI Agent 量身打造的 Threads 爆文作業系統
 
 AK體 3.0 是一次徹底的定位升級：**移除全部本機網頁介面，專為 Muse、Claude Code、Codex、OpenClaw、Antigravity 等個人 AI Agent 打造。** 不再只是被動等指令寫稿，而是讓你的個人 AI 主動幫你挖乾貨、找垂直熱點、做高品質海巡、高度還原你的口氣寫文，並把 2026 年底／2027 最新 Threads 演算法實戰節律直接落地，讓人人都有更高的機會寫出符合 Threads 演算法的爆文。
