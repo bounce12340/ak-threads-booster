@@ -19,6 +19,12 @@ from . import preflight as P
 from . import readers as R
 from . import segments as S
 
+
+def _write_text_lf(path, text):
+    # Path.write_text(newline=...) only exists on Python 3.10+; README promises 3.9.
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
 PAIR_MIN_COSINE = 0.5
 MIN_AGE_DAYS = 2
 DISCOURSE_LABELS = {
@@ -166,8 +172,8 @@ def loo_make(tracker: Dict[str, Any], root, n: int, out_dir, *, seed: int = 0, m
         text = U.post_text(post)
         brief = P.build_brief(tracker, text, root, as_of=post["created_at"], exclude_id=pid,
                               topics=None, collected=collected, label_rows=rows)
-        (out / f"{lid}.draft.txt").write_text(text, encoding="utf-8", newline="\n")
-        (out / f"{lid}.brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+        _write_text_lf(out / f"{lid}.draft.txt", text)
+        _write_text_lf(out / f"{lid}.brief.json", json.dumps(brief, ensure_ascii=False, indent=2))
         info = ctx["info"][pid]
         pm = S.mix([u for u in collected["utterances"] if u["post_id"] == pid], eff)
         key_items[lid] = {
@@ -177,13 +183,13 @@ def loo_make(tracker: Dict[str, Any], root, n: int, out_dir, *, seed: int = 0, m
             "nn_tier": brief["baseline_call"]["tier"], "nn_median_rel_views": brief["baseline_call"]["median_rel_views"],
         }
         manifest.append({"id": lid, "draft_file": f"{lid}.draft.txt", "brief_file": f"{lid}.brief.json"})
-    (out / "manifest.json").write_text(json.dumps({
+    _write_text_lf(out / "manifest.json", json.dumps({
         "items": manifest, "leakage_note": LEAKAGE_NOTE,
         "answers_format": {"loo_01": {"tier": "low|mid|high", "verdict": "optional, one of " + "/".join(P.VERDICTS),
                                       "discourse": "optional, one of " + "/".join(P.DISCOURSE_TYPES)}},
         "instructions": ("For each item read ONLY its .draft.txt and .brief.json (no other files, no tracker, no key). "
                          "Predict the relative-views tier. Write one JSON object {id: {tier, verdict?, discourse?}}."),
-    }, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+    }, ensure_ascii=False, indent=2))
     key_path = Path(key_out) if key_out else out.with_name(out.name + ".key.json")
     U.atomic_write_json(key_path, {"cutoffs": {"low_below": ctx["cutoffs"][0], "high_above": ctx["cutoffs"][1]},
                                    "seed": seed, "min_history": min_history, "items": key_items})

@@ -36,6 +36,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+
+def _write_text_lf(path, text):
+    # Path.write_text(newline=...) only exists on Python 3.10+; README promises 3.9.
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
 # Make sibling scripts importable regardless of cwd.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -441,16 +447,8 @@ def render_markdown(payload: Dict[str, Any]) -> str:
 def write_outputs(tracker_path: Path, output_dir: Path) -> None:
     payload = build_report(tracker_path)
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "signal_weight_overrides.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
-    (output_dir / "signal_weight_overrides.md").write_text(
-        render_markdown(payload),
-        encoding="utf-8",
-        newline="\n",
-    )
+    _write_text_lf(output_dir / "signal_weight_overrides.json", json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+    _write_text_lf(output_dir / "signal_weight_overrides.md", render_markdown(payload))
 
 
 def main() -> int:
