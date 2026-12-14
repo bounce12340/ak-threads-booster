@@ -1,7 +1,12 @@
-"""Tests for `scripts/_atomic.py` — FAILSAFE-honoring writes."""
+"""Tests for `scripts/_atomic.py` — FAILSAFE-honoring writes.
+
+Also covers the shared text-hash variants in `scripts/_text_hash.py`
+and the keep-default wrappers in the voice/audience engines.
+"""
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import sys
@@ -17,10 +22,12 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 
 from _atomic import (  # noqa: E402
     atomic_write_json,
+    atomic_write_text,
     parse_iso_or_min,
     post_sort_key,
     prune_backups,
 )
+from _text_hash import text_hash_sha1_12, text_hash_sha256_16  # noqa: E402
 
 
 class AtomicWriteHappyPathTest(unittest.TestCase):
@@ -267,6 +274,138 @@ class ParseIsoOrMinTest(unittest.TestCase):
         self.assertEqual(iso2[0]["id"], "off_plus")
         # Both end with the same set of ids regardless of sort.
         self.assertEqual({p["id"] for p in lex2}, {p["id"] for p in iso2})
+
+
+class AtomicWriteTextTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "notes.md"
+
+    def test_first_write_creates_file_no_backup(self):
+        atomic_write_text(self.path, "hello\n")
+        self.assertEqual(self.path.read_text(encoding="utf-8"), "hello\n")
+        self.assertEqual(list(self.path.parent.glob("*.bak-*")), [])
+        self.assertEqual(list(self.path.parent.glob("*.tmp-*")), [])
+
+    def test_second_write_backs_up_prior_content(self):
+        atomic_write_text(self.path, "v1\n")
+        atomic_write_text(self.path, "v2\n")
+        backups = list(self.path.parent.glob(f"{self.path.name}.bak-*"))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(backups[0].read_text(encoding="utf-8"), "v1\n")
+        self.assertEqual(self.path.read_text(encoding="utf-8"), "v2\n")
+
+    def test_backup_false_writes_without_backup_or_prune(self):
+        self.path.write_text("old\n", encoding="utf-8")
+        stale = self.path.with_name(f"{self.path.name}.bak-20260101T000000Z")
+        stale.write_text("stale\n", encoding="utf-8")
+        atomic_write_text(self.path, "new\n", backup=False, keep=0)
+        self.assertEqual(self.path.read_text(encoding="utf-8"), "new\n")
+        # No new backup, and the pre-existing one is not pruned.
+        self.assertEqual(list(self.path.parent.glob("*.bak-*")), [stale])
+
+    def test_cjk_and_newlines_round_trip_exactly(self):
+        body = "你好，世界 🌏\n第二行\n"
+        atomic_write_text(self.path, body)
+        self.assertEqual(self.path.read_bytes(), body.encode("utf-8"))
+
+    def test_creates_parent_dirs(self):
+        nested = Path(self.tmp.name) / "deep" / "nested" / "notes.md"
+        atomic_write_text(nested, "ok\n")
+        self.assertEqual(nested.read_text(encoding="utf-8"), "ok\n")
+
+    def test_prunes_to_keep(self):
+        self.path.write_text("current\n", encoding="utf-8")
+        for i in range(5):
+            bak = self.path.with_name(f"{self.path.name}.bak-2026010{i + 1}T000000Z")
+            bak.write_text(f"old{i}\n", encoding="utf-8")
+        atomic_write_text(self.path, "next\n", keep=3)
+        backups = sorted(self.path.parent.glob(f"{self.path.name}.bak-*"))
+        self.assertEqual(len(backups), 3)
+        # The just-made backup of "current" is the newest and survives.
+        self.assertEqual(backups[-1].read_text(encoding="utf-8"), "current\n")
+
+    def test_rename_failure_preserves_original_and_new_content(self):
+        self.path.write_text("original\n", encoding="utf-8")
+        with mock.patch("_atomic.os.replace", side_effect=PermissionError("locked")):
+            with self.assertRaises(RuntimeError) as cm:
+                atomic_write_text(
+                    self.path, "new\n", rename_retries=2, rename_backoff=0.01
+                )
+        self.assertIn("atomic rename failed", str(cm.exception))
+        self.assertEqual(self.path.read_text(encoding="utf-8"), "original\n")
+        names = " ".join(s.name for s in self.path.parent.iterdir())
+        self.assertIn(".bak-", names)
+        self.assertIn("FAILED", names)
+
+
+class EngineWrapperDefaultsTest(unittest.TestCase):
+    """Voice keeps 5 backups, audience keeps 3 — historical defaults."""
+
+    def test_keep_defaults(self):
+        from audience_engine import _util as audience_util
+        from voice_engine import _io as voice_io
+
+        self.assertEqual(
+            inspect.signature(atomic_write_text).parameters["keep"].default, 5
+        )
+        self.assertEqual(
+            inspect.signature(voice_io.atomic_write_text).parameters["keep"].default,
+            5,
+        )
+        self.assertEqual(
+            inspect.signature(audience_util.atomic_write_text).parameters["keep"].default,
+            3,
+        )
+
+    def test_audience_wrapper_prunes_to_three_by_default(self):
+        from audience_engine import _util as audience_util
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "labels.jsonl"
+            path.write_text("current\n", encoding="utf-8")
+            for i in range(5):
+                bak = path.with_name(f"{path.name}.bak-2026010{i + 1}T000000Z")
+                bak.write_text("old\n", encoding="utf-8")
+            audience_util.atomic_write_text(path, "next\n")
+            self.assertEqual(len(list(path.parent.glob("*.bak-*"))), 3)
+            self.assertEqual(path.read_text(encoding="utf-8"), "next\n")
+
+
+class TextHashVariantsTest(unittest.TestCase):
+    """Known vectors: the two variants are persisted data, never unify."""
+
+    # (text, sha1[:12] audience, sha256[:16] voice)
+    VECTORS = [
+        ("", "da39a3ee5e6b", "e3b0c44298fc1c14"),
+        ("hello", "aaf4c61ddcc5", "2cf24dba5fb0a30e"),
+        ("你好，世界", "3becb03b015e", "46932f1e6ea5216e"),
+    ]
+
+    def test_known_vectors(self):
+        for text, sha1_12, sha256_16 in self.VECTORS:
+            with self.subTest(text=text):
+                self.assertEqual(text_hash_sha1_12(text), sha1_12)
+                self.assertEqual(text_hash_sha256_16(text), sha256_16)
+
+    def test_variants_differ_in_algorithm_and_length(self):
+        self.assertEqual(len(text_hash_sha1_12("hello")), 12)
+        self.assertEqual(len(text_hash_sha256_16("hello")), 16)
+        self.assertNotEqual(text_hash_sha1_12("hello"), text_hash_sha256_16("hello"))
+
+    def test_sha1_variant_treats_none_as_empty(self):
+        # Historical audience behavior: (text or "").
+        self.assertEqual(text_hash_sha1_12(None), text_hash_sha1_12(""))
+
+    def test_engine_call_sites_keep_their_variant(self):
+        from audience_engine import _util as audience_util
+        from voice_engine import pairs
+
+        for text, sha1_12, sha256_16 in self.VECTORS:
+            with self.subTest(text=text):
+                self.assertEqual(audience_util.text_hash(text), sha1_12)
+                self.assertEqual(pairs.text_hash(text), sha256_16)
 
 
 if __name__ == "__main__":

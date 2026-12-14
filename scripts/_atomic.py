@@ -1,7 +1,10 @@
 """Shared persistence helpers honoring `templates/FAILSAFE.md`.
 
 Every script that mutates a destructive-writes file (per FAILSAFE) must
-go through `atomic_write_json` instead of bare `open("w") + json.dump`.
+go through `atomic_write_json` / `atomic_write_text` instead of bare
+`open("w")`.  This module is the single implementation of that contract;
+`voice_engine._io` and `audience_engine._util` only wrap it to keep
+their historical ``keep`` defaults (5 and 3 respectively).
 The contract is:
 
 1. Copy current file to ``<path>.bak-<ISO>`` (skipped if file is new).
@@ -86,39 +89,21 @@ def prune_backups(path: PathLike, keep: int = 5) -> int:
     return deleted
 
 
-def atomic_write_json(
+def _atomic_write(
     path: PathLike,
-    obj: Any,
+    write_payload,
     *,
-    backup: bool = True,
-    keep: int = 5,
-    indent: int = 2,
-    rename_retries: int = 5,
-    rename_backoff: float = 0.2,
+    backup: bool,
+    keep: int,
+    rename_retries: int,
+    rename_backoff: float,
 ) -> None:
-    """Write ``obj`` as JSON to ``path`` per the FAILSAFE contract.
+    """Single FAILSAFE write path shared by the JSON and text writers.
 
-    Args:
-        path: Destination file. Parent dirs are created if missing.
-        obj: JSON-serialisable Python object.
-        backup: When True (default) and the file already exists, copy it
-            to ``<path>.bak-<ISO>`` before writing.
-        keep: Maximum ``.bak-*`` files to keep (default 5). Older
-            backups are pruned after a successful rename.
-        indent: ``json.dump`` indent argument.
-        rename_retries: Retry count for the atomic rename. Windows can
-            transiently fail when the file is open in another process.
-        rename_backoff: Initial backoff in seconds; doubles per retry.
-
-    Raises:
-        RuntimeError: If the atomic rename fails after retries. The new
-            content is preserved as ``<path>.tmp-FAILED-<ISO>`` and the
-            existing file is left untouched.
+    ``write_payload(fh)`` writes the new content to the temp file handle.
     """
     target = Path(path)
-    parent = target.parent
-    if str(parent) and not parent.exists():
-        parent.mkdir(parents=True, exist_ok=True)
+    target.parent.mkdir(parents=True, exist_ok=True)
 
     stamp = _iso_stamp()
     tmp = target.with_name(f"{target.name}.tmp-{stamp}")
@@ -129,7 +114,7 @@ def atomic_write_json(
 
     try:
         with tmp.open("w", encoding="utf-8", newline="\n") as fh:
-            json.dump(obj, fh, ensure_ascii=False, indent=indent)
+            write_payload(fh)
             fh.flush()
             try:
                 os.fsync(fh.fileno())
@@ -167,6 +152,71 @@ def atomic_write_json(
 
     if backup:
         prune_backups(target, keep=keep)
+
+
+def atomic_write_json(
+    path: PathLike,
+    obj: Any,
+    *,
+    backup: bool = True,
+    keep: int = 5,
+    indent: int = 2,
+    rename_retries: int = 5,
+    rename_backoff: float = 0.2,
+) -> None:
+    """Write ``obj`` as JSON to ``path`` per the FAILSAFE contract.
+
+    Args:
+        path: Destination file. Parent dirs are created if missing.
+        obj: JSON-serialisable Python object.
+        backup: When True (default) and the file already exists, copy it
+            to ``<path>.bak-<ISO>`` before writing.
+        keep: Maximum ``.bak-*`` files to keep (default 5). Older
+            backups are pruned after a successful rename.
+        indent: ``json.dump`` indent argument.
+        rename_retries: Retry count for the atomic rename. Windows can
+            transiently fail when the file is open in another process.
+        rename_backoff: Initial backoff in seconds; doubles per retry.
+
+    Raises:
+        RuntimeError: If the atomic rename fails after retries. The new
+            content is preserved as ``<path>.tmp-FAILED-<ISO>`` and the
+            existing file is left untouched.
+    """
+    _atomic_write(
+        path,
+        lambda fh: json.dump(obj, fh, ensure_ascii=False, indent=indent),
+        backup=backup,
+        keep=keep,
+        rename_retries=rename_retries,
+        rename_backoff=rename_backoff,
+    )
+
+
+def atomic_write_text(
+    path: PathLike,
+    text: str,
+    *,
+    backup: bool = True,
+    keep: int = 5,
+    rename_retries: int = 5,
+    rename_backoff: float = 0.2,
+) -> None:
+    """Write ``text`` to ``path`` per the same FAILSAFE contract as JSON.
+
+    ``keep`` defaults to 5 here; ``audience_engine._util`` wraps this
+    with its historical default of 3.  Like the JSON writer, a rename
+    that fails after retries preserves the new content as
+    ``<path>.tmp-FAILED-<ISO>`` and leaves the existing file untouched.
+    """
+    _atomic_write(
+        path,
+        lambda fh: fh.write(text),
+        backup=backup,
+        keep=keep,
+        rename_retries=rename_retries,
+        rename_backoff=rename_backoff,
+    )
 
 
 def parse_iso_or_min(value: Any) -> datetime:

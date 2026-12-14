@@ -1,0 +1,4 @@
+# Fetch-only dependency: Threads API access in fetch_threads.py
+# (update_snapshots.py imports it too). Core scripts need nothing;
+# see requirements.txt.
+requests>=2.28.0

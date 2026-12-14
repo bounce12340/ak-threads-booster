@@ -7,6 +7,8 @@ Usage:
     python fetch_threads.py [--output threads_daily_tracker.json]
 
 Prerequisites:
+    0. pip install -r scripts/requirements-fetch.txt  (requests; core
+       scripts in requirements.txt need no third-party packages)
     1. Create a Meta Developer App at https://developers.facebook.com/
     2. Add "Threads API" product to your app
     3. Generate a User Access Token with threads_basic, threads_content_publish,
@@ -41,8 +43,9 @@ from _atomic import (  # noqa: E402  (post-sys.path)
 try:
     import requests
 except ImportError:
-    print("Error: 'requests' package is required.")
-    print("Install it with: pip install requests")
+    print("Error: 'requests' package is required (fetch-only dependency).")
+    print("Install it with: pip install -r scripts/requirements-fetch.txt")
+    print("(or simply: pip install requests)")
     sys.exit(1)
 
 API_BASE = "https://graph.threads.net/v1.0"
