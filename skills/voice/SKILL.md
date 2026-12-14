@@ -50,6 +50,11 @@ Short, user's language: corpus and holdout line, card, what the user corrected, 
 - Neutral pairs skipped by the user: `/draft` works with exemplars and moves only; say rules and pair-based wording are unavailable.
 - Python unavailable: say so; do not hand-write a voice description as a substitute.
 
+## Evidence & privacy gate
+
+- Voice material drawn from past conversations or messages passes `templates/privacy-checklist.md`: verbatim quotes can identify the user and third parties, so confirm before storing or reusing identifiable fragments, and keep only what the voice model needs.
+- A measured habit is account data, not a platform rule: do not present voice findings as algorithm evidence (official > reproducible multi-account > single account; unsourced claims are 未驗證).
+
 ## Boundaries
 
 - Never infer "not me" from absence; only the never-list and measured data count.

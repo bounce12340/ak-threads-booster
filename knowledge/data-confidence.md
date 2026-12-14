@@ -12,6 +12,20 @@ All skills must classify the available data using the levels below and carry the
 
 ---
 
+## Evidence adjudication order (all skills)
+
+When claims conflict, adjudicate in this order — never the reverse:
+
+1. **Official** — Threads/Meta first-party rules or statements, with URL and date.
+2. **Reproducible multi-account evidence** — a named dataset/study covering many accounts whose method, sample, date range and scope can be inspected and re-run or checked.
+3. **Single-account observation** — one account's or one operator's experience. It may calibrate that account only; it never overrides 1 or 2 and never becomes a universal multiplier, window, or red line.
+
+Every algorithm claim must carry **source / URL / date / scope** (platform, account set, sample size, metric). A claim missing any of these is labelled **「未驗證」 (unverified)** and may be used only as a hypothesis to test on the user's own data — not stated as fact, not used as a fixed multiplier, and not used to promise an outcome. Derived arithmetic from unverified inputs (e.g. dividing two unverified percentages) is still unverified, not independent evidence.
+
+**「爆文」definition (account-internal only):** a post whose views exceed **3× the account's own median views** (state the median's window and n; if the median is unavailable or based on too few posts, do not apply the label). It is not an absolute view count and not comparable across accounts.
+
+Psychology percentages/multipliers without source/URL/date/scope are 未驗證 (see `knowledge/psychology.md`). AI-tone flags are heuristics — at most 「高疑似（啟發式）」, never proof of authorship (see `knowledge/ai-detection.md`).
+
 ## Levels
 
 The level is determined by the count of **comparable posts** — historical posts that match the current task on at least 2 of: content type, hook type, topic cluster, word-count band.

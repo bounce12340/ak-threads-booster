@@ -41,6 +41,11 @@ Choose by request. If `audience_agents.json` is missing, run `build` first.
 - Brief confidence `Weak` or `Directional`: show the baseline and caps, keep the agent call qualitative, say what data would upgrade it (`knowledge/data-confidence.md`).
 - Under 8 reader comments or only comments the author replied to: say label mixes lean toward answered comments.
 
+## Evidence & privacy gate
+
+- Reader data rules: use only comments the user can legitimately access (public or user-provided); keep labels local and minimal; never infer sensitive attributes about a reader, never expose a reader's identifiable details in output beyond what the simulation needs, and delete reader-derived files when the user asks. Checklist: `templates/privacy-checklist.md`.
+- Simulation is not evidence and never a guarantee. 「爆文」 in any verdict means views > 3× this account's own median views (state window and n), not an absolute threshold.
+
 ## Boundaries
 
 - Do not copy agents or label mixes into `brand_voice.md`.

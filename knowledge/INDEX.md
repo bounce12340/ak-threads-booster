@@ -52,12 +52,12 @@ Decision to source map. Find the judgment you are about to make, open the quick 
 
 | Decision | Quick card | Full source |
 |---|---|---|
-| Sentence-level AI patterns | `cards/ai-tone-card.md` `## Definite AI-Tone Patterns` | `ai-detection.md` `## 一、語句層級的 AI 痕跡` |
+| Sentence-level AI patterns | `cards/ai-tone-card.md` `## High-Suspicion (Heuristic) AI-Tone Patterns` | `ai-detection.md` `## 一、語句層級的 AI 痕跡` |
 | Structure-level AI patterns | `cards/ai-tone-card.md` `## Possible AI-Tone Patterns` | `ai-detection.md` `## 二、結構層級的 AI 痕跡` |
 | Content-level AI patterns | `cards/ai-tone-card.md` `## Possible AI-Tone Patterns` | `ai-detection.md` `## 三、內容層級的 AI 痕跡` |
-| How much AI tone is worth reporting | `cards/ai-tone-card.md` `## Density Rule` `## Report Discipline` | `ai-detection.md` `### 確定 vs 可能的區分邏輯` |
+| How much AI tone is worth reporting | `cards/ai-tone-card.md` `## Density Rule` `## Report Discipline` | `ai-detection.md` `### 高疑似（啟發式）vs 可能的區分邏輯` |
 | Whether a pattern is the author's own voice | `cards/ai-tone-card.md` `## Voice Whitelist (check before flagging)` | `ai-detection.md` `### 聲音白名單（標記前先檢查）` |
-| Ways to reduce AI tone when drafting | `cards/ai-tone-card.md` `## Definite AI-Tone Patterns` | `ai-detection.md` `## 四、最有效的降 AI 味方法` |
+| Ways to reduce AI tone when drafting | `cards/ai-tone-card.md` `## High-Suspicion (Heuristic) AI-Tone Patterns` | `ai-detection.md` `## 四、最有效的降 AI 味方法` |
 
 ## Distribution, stage and measurement
 

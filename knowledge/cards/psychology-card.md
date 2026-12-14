@@ -4,6 +4,8 @@ Version: 1.0.0
 
 Use this for `standard` runtime. Load `knowledge/psychology.md` only in `deep` mode or when the quick card cannot explain the post's mechanism.
 
+Evidence note: percentages/multipliers in `knowledge/psychology.md` are **未驗證 (unverified)** unless the line carries source/URL/date/scope. Use mechanisms as directional lenses only; never quote an unverified percentage in a post or as a predicted effect (see `knowledge/data-confidence.md`).
+
 ---
 
 ## Hook Mechanisms

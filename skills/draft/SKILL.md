@@ -47,6 +47,12 @@ Decision sheet, draft (one best opener by default with a one-line rationale; onl
 - Search unavailable: freshness gate fails closed. Unverifiable personal facts stay `[confirm with user]`.
 - Under 10 posts: expect style gaps and heavier editing.
 
+## Evidence & privacy gate
+
+- Never put an unverified claim in the draft as fact: algorithm/psychology numbers without source/URL/date/scope are 未驗證 (official > reproducible multi-account > single account) and stay out, or are phrased as the author's own observation with its scope.
+- Before drafting from mined conversations or reader material, run `templates/privacy-checklist.md`: list potentially identifiable details (own and third parties') and get the user's confirmation; redact what is not confirmed.
+- AI-tone flags are heuristics (at most 高疑似（啟發式）), a voice check — not authorship proof and not a reason to flatten the author's real habits.
+
 ## Boundaries
 
 Better rough and human than polished and synthetic. Keep the author's experience and chronology intact. Never state an audience reaction or score as evidence; simulation exists only in `/audience`.

@@ -31,6 +31,12 @@ Agents that can read past conversations or search run the full proactive pack in
 - No workspace file: create it from `templates/workspace-template.json` (without `_docs`) only when saving an idea.
 - No compiled memory: use the tracker directly and say so.
 
+## Evidence & privacy gate
+
+- 「爆文」 means views > 3× this account's own median views (state window and n); never an absolute or cross-account label. One post above/below the median is an observation, not a verdict.
+- Algorithm claims follow official > reproducible multi-account > single account; anything without source/URL/date/scope is 未驗證 — in particular do not schedule by the unverified Taiwan Tue–Thu 20:00–22:00 window over the account's own history.
+- Material mined from past conversations passes `templates/privacy-checklist.md` before it becomes an idea or draft: list potentially identifiable details and get the user's confirmation.
+
 ## Boundaries
 
 Do not draft, analyze or predict until the user has picked an idea. Never save ideas without a pick. Never invent yesterday's numbers.
