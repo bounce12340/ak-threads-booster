@@ -6,7 +6,9 @@ Use this for `standard` runtime. Load `knowledge/ai-detection.md` only in `deep`
 
 ---
 
-## Definite AI-Tone Patterns
+All flags here are style heuristics: the strongest label is **high-suspicion (heuristic)** — never proof of authorship. Humans trained in writing/editing, deliberate rhetoric, templates, quotation, and translation/polish tools all produce these patterns. Report "high-suspicion (heuristic): N hits, check against the author's voice"; never "definitely AI-written".
+
+## High-Suspicion (Heuristic) AI-Tone Patterns
 
 - Fixed phrase clusters: "not just X, but Y", "in today's world", "the key is".
 - Over-balanced contrast pairs repeated across paragraphs.
@@ -26,9 +28,9 @@ Use this for `standard` runtime. Load `knowledge/ai-detection.md` only in `deep`
 
 ## Density Rule
 
-- Low: 0-2 possible items, no definite pattern.
-- Medium: 1 definite or 3-5 possible items.
-- High: 2+ definite patterns, or the whole structure reads templated.
+- Low: 0-2 possible items, no high-suspicion pattern.
+- Medium: 1 high-suspicion or 3-5 possible items.
+- High: 2+ high-suspicion patterns, or the whole structure reads templated (still not authorship proof).
 
 ## Voice Whitelist (check before flagging)
 

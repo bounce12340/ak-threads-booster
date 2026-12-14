@@ -4,7 +4,9 @@
 > 最後更新：2026-12-10
 > 適用場景：Threads 為主，Instagram/Facebook 官方規則與專利作方向參考
 >
-> 證據層級：平台通用規則以 Threads／Meta 官方一手資料最高；操作者觀察只對該帳號優先，且必須有貼文 ID、樣本數、觀察指標與替代解釋。單一帳號觀察不得推翻官方平台規則，也不得自動升成通用 multiplier 或紅線。第三方研究只作背景；歷史／洩露／專利未在 Threads 驗證時不得承重。
+> 證據裁決順序（統一，見 `knowledge/data-confidence.md`）：**official（Threads／Meta 官方，附 URL 與日期）> reproducible multi-account（可查方法／樣本／日期／範圍的多帳號證據）> single account（單一帳號／操作者觀察）**。每項演算法主張必須附 source／URL／date／scope；缺任一項即標「未驗證」，只能當待測假設，不得陳述為事實、不得當固定 multiplier 或紅線、不得保證效果。單一帳號觀察不得推翻官方平台規則，也不得自動升成通用 multiplier 或紅線；它只校準該帳號，且須有貼文 ID、樣本數、觀察指標與替代解釋。歷史／洩露／專利未在 Threads 驗證時不得承重。
+>
+> **「爆文」定義（僅帳號內）**：觀看數高於該帳號自身中位數觀看 **3 倍**的貼文（須註明中位數的窗口與 n；中位數不可得或樣本太少時不套用此標籤）。不是絕對觀看門檻，也不可跨帳號比較。
 
 ---
 
@@ -23,7 +25,7 @@
 
 `[Skill 用途]` M6.3 與 M8 的總體判讀前提。所有紅線與信號都疊在這個分發模型上讀。
 
-> 來源層級：account-observed hypothesis（2026-07-10，見 `_shared/operator-observations.md` OBS-2026-07-01）。它可校準這個帳號的寫法，但不是全平台已證實的分發模型；缺 discovery-surface 資料時不得推斷受眾來源。
+> 來源層級：single-account observation（2026-07-10，見 `_shared/operator-observations.md` OBS-2026-07-01；無官方 URL）。它可校準這個帳號的寫法，但不是全平台已證實的分發模型；缺 discovery-surface 資料時不得推斷受眾來源。與官方說法衝突時以官方為準（見證據裁決順序）。
 
 ## 觀察到的現況：陌生人優先（stranger-first）+ 壓縮的粉絲觸及
 
@@ -53,7 +55,7 @@
 
 `[Skill 用途]` M6.3、/today、/patrol 的總體判讀前提。
 
-> 來源層級：操作者 2026-12-08 長文（@darkseoking，16 串，見 `_shared/operator-observations.md` OBS-2026-12-01）整理的假設與實戰節律。Meta 未逐項公布，因此一律當**帳號級假設**使用：可以指導行動，不能對使用者保證效果，不能當 universal multiplier。
+> 來源：單一帳號操作者長文，https://www.threads.com/@darkseoking/post/DgrSstWE8Jl ，2026-12-08（@darkseoking，16 串，見 `_shared/operator-observations.md` OBS-2026-12-01）。**非官方**；scope 僅該操作者帳號。Meta 未逐項公布，因此本節（含所謂「2027 框架」四規則：前兩句單一命題、外連抽到首則留言、1 個 Topic Tag、24–36 小時接球／回查）一律是**單一帳號操作者假設（未驗證）**：可以指導行動與設計帳號內測試，不能對使用者保證效果，不能當 universal multiplier，也不能寫成「2027 演算法規定」。
 
 ## 四層相對排名漏斗
 
@@ -74,7 +76,7 @@
 | 15–24 小時 | 非粉流量可能湧入，回場接球 |
 | 24–36 小時 | 收尾，回補值得回的留言 |
 
-長文、重磅文可對準台灣週二至週四 20:00–22:00（仍以帳號自己的歷史數據為先）。
+長文、重磅文「台灣週二至週四 20:00–22:00」時段說法**未驗證**（單一操作者假設，無多帳號數據、無官方來源）；只能當待測假設，排程一律以帳號自己的歷史數據為先，歷史數據不支持時不用此窗。
 
 ## 海巡是獨立第二戰場
 
@@ -94,7 +96,7 @@
 
 ## 起跑不平等與健檢
 
-約 84 天的親密互動窗口＋近 30–60 天帳號互動基線＋IG 連動決定初始測試池。定期查 App 設定裡的 **Account Status（帳號狀態）**，避開無提示的不可推薦狀態。
+「約 84 天親密互動窗口」**未驗證**（無來源／URL／日期／scope，不得當已知參數或用來推算帳號狀態）；近 30–60 天互動基線與 IG 連動同屬操作者假設。初始測試池的組成未經官方公布。定期查 App 設定裡的 **Account Status（帳號狀態）**，避開無提示的不可推薦狀態。
 
 ---
 
@@ -108,7 +110,7 @@
 
 `[Skill 用途]` M6.3 逐句掃描貼文全文（含圖片中的文字），比對以下 5 種 bait 類型。命中即警告。
 
-Meta 用 ML 模型偵測，覆蓋 25+ 語言，圖片會用 OCR 掃描文字。
+偵測方式主張**未驗證**：本檔無官方來源支持「Meta 用 ML 模型偵測、覆蓋 25+ 語言、圖片以 OCR 掃描文字」的具體範圍與方法（source／URL／date／scope 皆缺），不得陳述為已知機制；R1 的警告依據是互動誘餌行為本身，不是這項偵測主張。
 
 | Bait 類型 | 觸發用語範例 | 偵測方式 |
 |-----------|-------------|----------|
@@ -318,7 +320,7 @@ Meta 長期重視 `meaningful social interactions`。單字、表情、複製貼
 
 ### Threads 專屬依據
 
-Mosseri 多次公開表示：回覆（replies）是 Threads 排序的重要正信號，有內容的深留言比單字灌水有價值得多。這是 tier-2 官方聲明，直接適用 Threads。
+「Mosseri 多次公開表示回覆是 Threads 排序重要正信號」在本檔**未附 URL／日期，標未驗證**；補上官方原文連結與日期前，只能當方向性假設，不得稱官方聲明或直接適用。有內容的深留言優於單字灌水，仍可用帳號自身數據檢驗。
 
 **有意義的深留言 >> 淺互動。** 一則帶內容、能延伸討論的回覆，遠比一排「+1」值錢。
 
@@ -368,7 +370,7 @@ Meta 明確重視 `watch time / time spent / reading time`。不是單看字數�
 
 ### 核心機制
 
-平台不只看某篇文互動多不多，而是看誰在互動。核心粉絲、歷史上常和你互動的人，信號通常比路人更強。這個方向在 Threads 上由 Mosseri 的 Trust Graph 說法（S8，2025）獨立支持；更早的 Facebook Papers / 專利只作 tier-4 脈絡參考（見附錄），不作 Threads 載重依據。
+平台不只看某篇文互動多不多，而是看誰在互動。核心粉絲、歷史上常和你互動的人，信號通常比路人更強。所謂 Mosseri 的 Trust Graph 說法（S8）無 URL／日期／scope，**未驗證**，不能作為獨立支持；更早的 Facebook Papers／專利只作歷史脈絡參考（見附錄），不作 Threads 載重依據。
 
 （在〇節 stranger-first 現況下，「互動過但沒追蹤」的人是關係信號的關鍵過渡層——比純路人溫，比老粉多，最容易轉粉。）
 
@@ -386,7 +388,7 @@ Like 一直都不是最有價值的互動。高讚低留言的文，不一定是
 
 ### Threads 專屬依據（互動權重排序）
 
-Mosseri 2025 年確認：**私訊分享（sends / shares）的權重是按讚的 3-5 倍**（tier-2 官方聲明）。搭配 S2 的「深留言 >> 淺互動」，Threads 上可操作的排序是：
+**「私訊分享（sends／shares）權重是按讚的 3–5 倍」未驗證**：本檔無官方 URL／日期／scope 支持此倍率（與 S1「未公開可核對的通用 3–5x 權重」一致），不得稱 Mosseri 已確認、不得當固定 multiplier 或預測係數。只能把 shares 與 views 的帳號內關聯當待校準特徵。方向性的操作排序（假設，待帳號數據檢驗）是：
 
 **有意義深留言 ≈ 私訊分享 >> 分享 > 按讚。有內容的互動 >> 無內容互動。**
 
@@ -398,9 +400,7 @@ Mosseri 2025 年確認：**私訊分享（sends / shares）的權重是按讚的
 
 `[Skill 用途]` M6.3 評估是否建議加圖，以及用什麼類型的圖。
 
-Buffer 2026 跨平台 52M+ 貼文分析：Threads 上圖片貼文的中位互動率比純文字高約 60%，比含連結的貼文高 37%。
-
-注意：這組數字**不是**「連結會被降權」的證據——反推可知含連結貼文比純文字約好 17%（1.60 / 1.37 ≈ 1.17），與 R6 的連結修復說法一致。排序是：圖片 > 連結 > 純文字。
+「Buffer 2026 跨平台 52M+ 貼文分析：Threads 圖片貼文中位互動率比純文字高約 60%、比含連結貼文高 37%」**未驗證**：本檔無報告 URL、方法、樣本構成、日期範圍與 scope，無法查核或重現，不符合 reproducible multi-account 標準。由此反推的「含連結比純文字約好 17%」（1.60／1.37 ≈ 1.17）只是未驗證輸入的算術推導，**不是獨立證據**，同樣未驗證；不得據此宣稱圖片 > 連結 > 純文字的排序，也不是「連結降權／未降權」任一方向的證據。補上可查來源前，配圖建議只依停留與理解度的內容理由，並以帳號自身數據檢驗。
 
 不是每篇都要硬塞圖，但如果有適合的圖（截圖、數據表、示意圖），加上去。圖片的作用是增加停留時間和理解度，不是裝飾。
 
@@ -421,13 +421,13 @@ Threads 用 AI 把帳號歸類到內容「neighbourhoods」，基於反覆使用
 
 ---
 
-## S8. Trust Graph（2026 重點信號）
+## S8. Trust Graph（未驗證術語，非已知官方信號）
 
 `[Skill 用途]` M8 長期追蹤帳號的信任累積趨勢；M6.3 評估貼文是否符合帳號一致性。
 
 ### 核心機制
 
-Mosseri 2025 年底年終公開信：Meta 從 Social Graph（看你認識誰）→ Interest Graph（看演算法猜你喜歡什麼）→ 現在進入 Trust Graph（看誰值得被信任）。
+「Mosseri 2025 年底年終公開信提出 Social Graph → Interest Graph → Trust Graph」**未驗證**：本檔無公開信 URL、確切日期與原文 scope，「Trust Graph」不得當作 Meta 已公布的排序信號名稱或 2026 重點信號陳述。以下只保留為操作者的一致性假設（帳號一致性是否帶來分發優勢，待帳號數據檢驗）。
 
 AI 內容氾濫的時代，能持續展現「真人、有立場、有歷史紀錄」的帳號會越來越被優待。
 
@@ -501,7 +501,7 @@ Threads 近年的創作者 Insights 方向很明確：不是只有「有沒有 v
 
 `[Tracker 欄位]` `algorithm_signals.topic_graph`
 
-Threads 官方 2025 年已明說：帶 topic 的貼文通常拿到更多 views。真正的重點不是「有沒有 tag」，而是系統能不能很快判斷這篇到底在講什麼。
+「帶 topic 的貼文通常拿到更多 views」**未驗證**：本檔無官方 URL／日期／scope，不得稱 Threads 官方已明說，也不得承諾加 tag 帶來更多 views。Topic tag 的可用理由僅是主題辨識清晰（內容層面），效果以帳號自身數據檢驗。真正的重點不是「有沒有 tag」，而是系統能不能很快判斷這篇到底在講什麼。
 
 ### 欄位定義
 
@@ -608,7 +608,7 @@ Meta 2025 年對 spammy content 的公開說法很清楚：不是只有違規才
 
 ### 連載格式警告（stranger-first, 2026-07）
 
-> 來源：操作者第一手觀察（OBS-2026-07-03，見 `_shared/operator-observations.md`），tier-1。
+> 來源：單一帳號操作者觀察（OBS-2026-07-03，見 `_shared/operator-observations.md`）；依證據裁決順序屬最低層，只校準該帳號。
 
 這是和 S14 相關但**不同**的問題：S14 談「題材疲勞（同語意群重複）」；這裡談「格式的冷讀者可讀性」。
 
@@ -675,7 +675,7 @@ Meta 2025 年對 spammy content 的公開說法很清楚：不是只有違規才
 
 `[Skill 用途]` M8 評估留言區品質時使用。
 
-留言和回覆本身也會被排序，不是單純按時間排。Mosseri 已公開表示回覆是 Threads 排序的重要信號（tier-2）；更早的 Facebook 留言排序專利只作 tier-4 方向參考（見附錄）。
+留言和回覆本身也會被排序，不是單純按時間排（此為一般觀察）。「Mosseri 已公開表示回覆是 Threads 排序重要信號」未附 URL／日期，**未驗證**；更早的 Facebook 留言排序專利只作歷史脈絡參考（見附錄）。
 
 你的前 3 則回覆，最好做到：
 - 補一個案例
@@ -727,9 +727,9 @@ Meta 越來越用整體行為理解創作者與受眾的關係。同一個人設
 
 `[Skill 用途]` M8 追蹤帳號的外部回覆活動（海巡），評估它與觸及的關聯。
 
-> 來源：操作者第一手觀察（OBS-2026-07-02，tier-1）+ Mosseri 公開說法（tier-2）雙向支持。
+> 來源：單一帳號操作者觀察（OBS-2026-07-02）；所引 Mosseri 說法未附 URL／日期，屬未驗證，不能構成雙向支持。
 
-在〇節的 stranger-first 分發下，主動去回覆別人的貼文（海巡）能很便宜地把你曝光給**新受眾**——回覆會把你帶進對方貼文的受眾面。Mosseri 也說過：成長最快的創作者，回覆別人的量大約和自己發文的量差不多。
+在〇節的 stranger-first 分發下，主動去回覆別人的貼文（海巡）能很便宜地把你曝光給**新受眾**——回覆會把你帶進對方貼文的受眾面。「成長最快的創作者回覆量約等於發文量」未附來源／URL／日期／scope，**未驗證**，不得當配額目標；海巡量以品質與帳號自身回報數據決定。
 
 ### 怎麼做（質重於量）
 
@@ -823,55 +823,63 @@ tracker 的 `account.outbound_reply_activity` 記錄海巡活動（date-bucketed
 
 # 八、證據索引
 
-> 以下為知識庫各項目的原始證據來源，供需要查證時使用。依證據層級排列（tier 1 最高）。
+> 依統一證據裁決順序排列：**official > reproducible multi-account > single account**（見 `knowledge/data-confidence.md`）。每項主張須附 source／URL／date／scope；缺任一項即移入「未驗證」表，不得承重。
 
-### Tier 1 — 操作者第一手觀察（有日期）
+### 1. Official — 官方規則／聲明（有 URL 與日期）
 
-- `knowledge/_shared/operator-observations.md` — OBS-2026-07-01（stranger-first 分發）、OBS-2026-07-02（海巡報酬）、OBS-2026-07-03（連載格式降權），皆 2026-07-10、as-of 2026-07。衝突時優先於下方所有外部來源。
-
-### Tier 2 — 官方規則 / 官方聲明
-
-- Meta, `Recommendation Guidelines`, 2020-08-11
+- Meta, `Recommendation Guidelines`, 2020-08-11。scope：Meta 推薦資格（非 Threads 專屬排序權重）。
   https://about.fb.com/news/2020/08/recommendation-guidelines/
-- Meta, `Incorporating More Feedback Into News Feed Ranking`, 2021-04-22
+- Meta, `Incorporating More Feedback Into News Feed Ranking`, 2021-04-22。scope：Facebook News Feed，非 Threads。
   https://about.fb.com/news/2021/04/incorporating-more-feedback-into-news-feed-ranking/
-- Meta, `Reshape Your Instagram With a Recommendations Reset`, 2024-11-19
-  https://about.fb.com/news/2024/11/introducing-recommendations-reset-instagram/ （註：其「connected reach rebalancing」方向已被 2026-07 operator 觀察推翻，見〇節）
-- Meta, `More Speech and Fewer Mistakes`, 2025-01-07
+- Meta, `Reshape Your Instagram With a Recommendations Reset`, 2024-11-19。scope：Instagram；其 connected-reach 方向與〇節單一帳號觀察不同，衝突時官方優先，觀察只保留為該帳號假設。
+  https://about.fb.com/news/2024/11/introducing-recommendations-reset-instagram/
+- Meta, `More Speech and Fewer Mistakes`, 2025-01-07。scope：Meta 內容政策。
   https://about.fb.com/news/2025/01/meta-more-speech-fewer-mistakes/
-- Meta, `New Threads Features for a More Personalized Experience That You Control`, 2025-03
+- Meta, `New Threads Features for a More Personalized Experience That You Control`, 2025-03。scope：Threads 功能。
   https://about.fb.com/news/2025/03/new-threads-features-more-personalized-experience-you-control/
-- Meta, `Cracking Down on Spammy Content on Facebook`, 2025-04
+- Meta, `Cracking Down on Spammy Content on Facebook`, 2025-04。scope：Facebook，非 Threads。
   https://about.fb.com/news/2025/04/cracking-down-spammy-content-facebook/
-- Mosseri 公開聲明：私訊分享權重是按讚 3-5 倍（2025）；連結排序問題已修正、含連結貼文不再被自動降權（2025→2026）；成長最快的創作者回覆別人的量約等於發文量。
+- Meta, `Control Your Threads Feed With New Dear Algo Feature`, 2026-02-11。scope：Threads 功能；目前無載重規則引用。
+  https://about.fb.com/news/2026/02/threads-dear-algo/
 
-### Tier 3 — 可信產業媒體
+### 2. Reproducible multi-account — 可重現多帳號證據
 
-- 連結排序修復 / 含連結貼文表現的報導（Mosseri 相關聲明）：Social Media Today、Engadget、Influencer Marketing Hub。含連結貼文實測比純文字約高 17%。
-- `Your Algo`（Threads 演算法透明化功能）：TechCrunch，2026-06。
-- Buffer 2026 跨平台 52M+ 貼文分析（圖片貼文互動率）。
+- 目前**無**符合標準的條目（須有可查的報告 URL、方法、樣本、日期範圍與 scope）。下方 Buffer 等數字因缺這些欄位列入未驗證，不得引用為多帳號證據。
 
-### Tier 4 — 歷史 / 洩露 / 專利（未在 Threads 驗證，僅脈絡）
+### 3. Single account — 單一帳號／操作者觀察
+
+- `knowledge/_shared/operator-observations.md` — OBS-2026-07-01（stranger-first）、OBS-2026-07-02（海巡）、OBS-2026-07-03（連載格式），2026-07-10，scope：操作者單一帳號。只校準該帳號；與官方衝突時官方優先。
+- 2027 框架四規則（前兩句單一命題、外連抽首留、1 個 Topic Tag、24–36 小時接球／回查）：單一帳號操作者假設，https://www.threads.com/@darkseoking/post/DgrSstWE8Jl ，2026-12-08，非官方。
+
+### 未驗證主張（降級表；補齊 source／URL／date／scope 前不得承重）
+
+| 主張 | 現有出處標示 | 缺什麼 |
+|---|---|---|
+| 私訊分享權重為按讚 3–5 倍 | 歸於 Mosseri 2025 | 官方 URL、日期、scope |
+| Buffer 2026 52M+ 貼文；圖片 +60%／+37% | 歸於 Buffer 2026 | 報告 URL、方法、樣本、日期範圍 |
+| 含連結比純文字約 +17% | 由上列數字反推 | 獨立來源（算術推導不算證據） |
+| Trust Graph 為現行排序階段／信號 | 歸於 Mosseri 2025 年終公開信 | 公開信 URL、日期、原文 scope |
+| 帶 topic 貼文拿到更多 views | 歸於 Threads 官方 2025 | 官方 URL、日期、scope |
+| ML 偵測覆蓋 25+ 語言＋圖片 OCR | 無出處 | 官方來源與範圍 |
+| 約 84 天親密互動窗口 | 操作者整理 | 來源、樣本、量測方式 |
+| 台灣週二–四 20:00–22:00 最佳窗 | 操作者假設 | 多帳號數據或官方來源 |
+| 回覆為重要正信號／成長最快者回覆量≈發文量 | 歸於 Mosseri | URL、日期、scope |
+| 連結排序已修正／含連結不再降權 | 歸於 Mosseri 2025→2026 及媒體報導 | 官方 URL、日期；媒體報導須附連結與日期 |
+
+### 歷史／洩露／專利（未在 Threads 驗證，僅脈絡）
 
 - Facebook Papers / Frances Haugen 洩露文件，2021；CNN / Washington Post / U.S. Senate hearing materials。
 - New York Attorney General multistate lawsuit against Meta, 2023-10
   https://ag.ny.gov/press-release/2023/attorney-general-james-and-multistate-coalition-sue-meta-harming-youth
 - 2018 MSI 洩露計分表與 14 項 Facebook News Feed 專利：見**九、附錄**，未在 Threads 驗證，不作載重依據。
 
-### 已折疊（folded-in）
-
-- Meta, `Control Your Threads Feed With New Dear Algo Feature`, 2026-02-11（`Your Algo` 的前身功能）。目前知識庫無載重規則引用，已折疊入 Tier 3 `Your Algo` 條目，保留連結供查證：
-  https://about.fb.com/news/2026/02/threads-dear-algo/
-
-### KOL / 社群觀察
-
-只作補充，不作核心證據。若 KOL 或單一帳號觀察和官方平台規則相反，平台通用判斷優先相信官方；帳號觀察只保留為該帳號 hypothesis。
+KOL／社群觀察只作補充，不作核心證據；與官方規則相反時，平台通用判斷優先相信官方，帳號觀察只保留為該帳號 hypothesis。
 
 ---
 
 # 九、附錄：歷史脈絡（Facebook News Feed 時代，未在 Threads 驗證）
 
-> 以下材料屬 tier-4：來自 Facebook News Feed 時代的洩露文件與專利，**未在 Threads 驗證**。僅作脈絡參考，任何載重規則都不應直接引用這裡的數字，應改引 Mosseri 的 Threads 專屬聲明或操作者本人資料。
+> 以下材料來自 Facebook News Feed 時代的洩露文件與專利，**未在 Threads 驗證**。僅作脈絡參考，任何載重規則都不應直接引用這裡的數字；Threads 主張須改引附 URL／日期的官方來源，或以帳號本人資料檢驗。
 
 ## A. 2018 MSI 洩露計分（互動價值排序）
 
@@ -885,7 +893,7 @@ MSI 歷史計分（2018 年洩露，CNN / Washington Post 確認）：
 | RSVP 活動 | 15 | -- |
 | 有意義留言（5+ 個詞或含圖片影片） | 30 | 最高權重，2020 修正後沒降 |
 
-脈絡意義（非 Threads 依據）：Facebook 長期把「有內容的留言」看得比按讚重很多。這個方向在 Threads 上由 Mosseri 的公開聲明（深留言 / sends 權重）獨立支持，故我們引 Mosseri 而非這張表。
+脈絡意義（非 Threads 依據）：Facebook 長期把「有內容的留言」看得比按讚重很多。Threads 上是否有對應權重未經官方公布（見八、未驗證表），不得以此表或未附來源的聲明推定。
 
 ## B. Facebook News Feed 專利（方向參考）
 

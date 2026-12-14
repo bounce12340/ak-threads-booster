@@ -40,6 +40,11 @@ Close with: comment-insight summary, days since the last post and recent distrib
 
 8. **Save chosen ideas.** When the user picks (or says "save these"), append each to `ideas[]` in `threads_workspace.json` (`source: "topics"`, `status: "new"`, short `evidence`; shape in `templates/workspace-template.json`). Create the file from the template if absent. Follow FAILSAFE: re-read, bump `revision`, backup, atomic rename. Never save without the user's pick.
 
+## Evidence & privacy gate
+
+- Rank candidates on this account's data and reader demand, not on unverified platform claims: any algorithm claim without source/URL/date/scope is labelled 未驗證 (official > reproducible multi-account > single account; see `knowledge/data-confidence.md`) and cannot be the sole reason for a recommendation.
+- Topics mined from past conversations, notes, or reader comments pass `templates/privacy-checklist.md` first; do not surface a third party's identifiable details as a topic hook without the user's confirmation.
+
 ## Degradations
 
 - `Directional` data: generic ideas with a clear upgrade condition, no account-specific proof. `Weak`: lean on comment demand over performance patterns.

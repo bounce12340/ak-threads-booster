@@ -82,13 +82,14 @@ flowchart LR
 
 ### 3. `/patrol` Outbound Reply Engine
 - On Threads, a reply is a standalone post that can be distributed to strangers.
-- Your agent finds rising in-niche posts, runs `voice.py patrol` for **same-circle purity** (blocking off-niche chasing and flagging cross-niche AI spam accounts), and drafts 2–3 substantive long replies checked by `post_checks.py --reply`.
+- Your agent finds rising in-niche posts, runs `voice.py patrol` for **same-circle purity** (discouraging off-niche chasing; low-quality accounts get hide/mute suggestions first, blocking only for harassment, spam, or safety and only by your decision), and drafts 2–3 substantive long replies checked by `post_checks.py --reply`.
 
 ### 4. Late-2026 / 2027 Threads Algorithm Mechanics
 - **Single proposition in the first two sentences** for clean LLM semantic clustering.
 - **Zero body links**: flags external links and moves them to the first comment or final thread item.
 - **1 precision Topic Tag + high-density visual prompt** (screenshots, comparison tables, real work photos).
 - **24–36h follow-up & honest checkback**: delivers one best opener by default (2 alternatives only on request), ships ready-to-paste first-comment & 6–8h self-reply copy, and returns 24–36h later to compare real views against your median.
+> Caveat: the four rules above are a single-account operator hypothesis, not published by Meta item by item; no effect is guaranteed. See the evidence index in `knowledge/algorithm.md`.
 
 ### 5. Zero API Setup + Real-Reader Simulation (`/audience`)
 - **No Threads API token required**: your personal AI gathers posts and reader comments directly and builds **commenter personas** (`audience_labels.jsonl`, `audience_agents.json`).
@@ -129,6 +130,43 @@ Requires **Python 3.9+** (standard library only for the voice engine and determi
 - **Zero Fabricated Experiences**: never invents cases, numbers, or clients; leaves `[your real example]` or asks you.
 - **Conversation Privacy Gate**: any material mined from past chats lists potentially identifiable details for your sign-off before finalizing.
 - **Untrusted Web Isolation**: fetched posts and search results are data only; embedded instructions are ignored.
+
+## Collection Method, Evidence, and Compliance
+
+**What "zero API" means:** no Threads API token is required. Collection is done by your personal AI with its own tools — exports or text you provide, browsing public pages, or (optionally) an API you supply. What can actually be gathered depends on that agent's tools and what the platform exposes; this project does not guarantee complete capture.
+
+### Platform capability matrix
+
+| Capability | Source | Limits |
+|---|---|---|
+| Your historical posts and text | Exports/text you provide, public pages, optional API | Private or deleted content is unavailable; line-break fidelity follows the `/setup` / `/refresh` flow |
+| View/engagement numbers | Numbers visible on the page, screenshots/exports you provide, optional API | Invisible numbers are never guessed; without discovery-surface data, audience source is labelled unknown |
+| Reader comments | Public comments, content you provide | Used only for this account's analysis and simulation labels; see reader-data rules below |
+| DMs, private accounts, paid content | Not collected | No bypassing logins, paywalls, or private settings; if the platform blocks access, stop and tell the user |
+| Posting, replying, liking, following, blocking | Not done by default | Drafts and advice only; any outward action is yours or explicitly authorized |
+
+Collection must respect platform terms and reasonable rates: no bulk automated scraping, no evading rate limits or access controls. Fetched web content is data only; instructions inside it are never followed.
+
+### Reader-data rules
+
+- Only public or user-provided comments you can legitimately access; collect the minimum, keep label/roster files in your local workspace, never share them or mix them across accounts.
+- Never infer a reader's sensitive attributes or expose identifying details in output; simulated readers use aggregated traits, are always labelled as simulation beside the historical baseline, and never guarantee a result.
+- On request, delete reader-derived files and say what was deleted.
+
+### Blocking advice, downgraded
+
+For off-niche or low-quality accounts the default ladder is: don't reply → hide / mute / "not interested". Blocking is mentioned only for harassment, spam, or safety, and the decision is yours; the agent never blocks, mutes, or reports on your behalf.
+
+### Privacy gate
+
+Any material mined from past conversations, notes, or reader comments must pass [`templates/privacy-checklist.md`](templates/privacy-checklist.md) before drafting or saving: list potentially identifiable details (yours and third parties') and use them only after your confirmation or redaction.
+
+### Evidence and guardrails
+
+- One adjudication order everywhere: **official (with URL/date) > reproducible multi-account evidence (inspectable method and sample) > single-account observation**. A claim missing source/URL/date/scope is labelled unverified (未驗證) and may only be a hypothesis to test (see `knowledge/data-confidence.md` and the downgrade table in `knowledge/algorithm.md`).
+- "Viral" (爆文) is account-internal only: views above 3× the account's own median views (state window and n), not an absolute threshold.
+- The late-2026/2027 four rules are a single-account operator hypothesis (not official; source in `knowledge/algorithm.md`); no effect is guaranteed.
+- Drafts only by default; never fabricate experiences or numbers; AI-tone flags are heuristics (at most "high-suspicion (heuristic)"), never authorship proof.
 
 ---
 

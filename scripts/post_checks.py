@@ -16,6 +16,14 @@ What it measures
   labelled ``needs_judgment`` and ``severity: "judgment"`` -- a candidate is never a verdict.
 - Voice: deterministic author-likeness check (voice_engine) when the voice profile is built and
   current for this tracker; otherwise ``voice`` is null and the rest still works.
+
+Evidence note (specification only; no behaviour depends on it): every flag here is a lexical
+heuristic candidate for human judgment -- never proof of a platform penalty, an algorithm
+weight, or authorship.  Advisories such as moving external links to the first comment or using
+one topic tag rest on a single-account operator hypothesis that is unverified (no official
+source/URL/date/scope; see knowledge/algorithm.md section 8 and knowledge/data-confidence.md:
+official > reproducible multi-account > single account).  Do not present a flag or advisory
+to the user as a confirmed ranking rule or a guaranteed effect.
 """
 
 from __future__ import annotations

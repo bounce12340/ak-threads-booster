@@ -17,7 +17,7 @@ Read `knowledge/_shared/runtime.md` first. Guardrails and cadence: `knowledge/_s
 
 ## Modes
 
-**Proactive mode** (no target given): look for posts from the watchlist, same-field big accounts and matching communities whose discussion is picking up recently, using your own search or browsing tools. Keep same-circle ones only and hand over 2 to 5 candidates, each with: link or summary, why it is worth replying to (a hypothesis, not a promise), and 2 to 3 reply drafts. If nothing qualifies, say so. Never present a post you could not actually read. Cross-field AI patrol accounts: advise hiding or blocking, do not reply.
+**Proactive mode** (no target given): look for posts from the watchlist, same-field big accounts and matching communities whose discussion is picking up recently, using your own search or browsing tools. Keep same-circle ones only and hand over 2 to 5 candidates, each with: link or summary, why it is worth replying to (a hypothesis, not a promise), and 2 to 3 reply drafts. If nothing qualifies, say so. Never present a post you could not actually read. Cross-field AI patrol accounts: do not reply. Downgrade blocking advice — suggest hide / mute / "not interested" first; mention blocking only for harassment, spam, or safety, as the user's own decision, and never block, mute, or report on the user's behalf.
 
 **Targeted mode** (user gives a post): get the full text; a link you cannot read means asking for the text. Then run the same steps on that one target.
 

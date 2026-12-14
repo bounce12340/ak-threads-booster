@@ -24,7 +24,7 @@ Objective -> target reader/context -> one proposition + semantic neighborhood
 -> slate role -> one test variable + proof window
 ```
 
-Unknowns stay `unknown_not_proven`. A stage label is a workflow hypothesis, not a Threads implementation fact.
+Unknowns stay `unknown_not_proven`. A stage label is a workflow hypothesis, not a Threads implementation fact. Evidence labels follow the unified order **official > reproducible multi-account > single account** (`knowledge/data-confidence.md`); any algorithm claim without source/URL/date/scope is labelled 未驗證 (unverified) and cannot carry a recommendation by itself.
 
 ## Three non-negotiable checks
 
