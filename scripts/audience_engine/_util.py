@@ -6,14 +6,10 @@ Everything here is account-agnostic.  Persistent writes go through
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
-import os
 import re
-import shutil
 import statistics
-import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,9 +17,11 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 try:
     import _atomic  # type: ignore
+    import _text_hash  # type: ignore
     from _post_features import metric as _metric, post_text, tracker_posts  # type: ignore
 except ModuleNotFoundError:  # imported as scripts.audience_engine
     from scripts import _atomic  # type: ignore
+    from scripts import _text_hash  # type: ignore
     from scripts._post_features import metric as _metric, post_text, tracker_posts  # type: ignore
 
 parse_iso_or_min = _atomic.parse_iso_or_min
@@ -90,39 +88,8 @@ def read_json(path, default=None):
 
 
 def atomic_write_text(path, text: str, *, backup: bool = True, keep: int = 3) -> None:
-    target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    stamp = _atomic._iso_stamp()
-    tmp = target.with_name(f"{target.name}.tmp-{stamp}")
-    if backup and target.exists():
-        shutil.copy2(target, target.with_name(f"{target.name}.bak-{stamp}"))
-    try:
-        with tmp.open("w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-            fh.flush()
-            try:
-                os.fsync(fh.fileno())
-            except (AttributeError, OSError):
-                pass
-        last: Optional[BaseException] = None
-        for attempt in range(5):
-            try:
-                os.replace(tmp, target)
-                last = None
-                break
-            except OSError as exc:
-                last = exc
-                time.sleep(0.2 * (2 ** attempt))
-        if last is not None:
-            raise RuntimeError(f"atomic rename failed for {target}; existing file untouched") from last
-    finally:
-        if tmp.exists():
-            try:
-                tmp.unlink()
-            except OSError:
-                pass
-    if backup:
-        _atomic.prune_backups(target, keep=keep)
+    """Delegate to ``_atomic.atomic_write_text`` (audience default keep=3)."""
+    _atomic.atomic_write_text(path, text, backup=backup, keep=keep)
 
 
 def append_jsonl(path, rows: Iterable[Dict[str, Any]]) -> int:
@@ -145,8 +112,9 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
-def text_hash(text: str) -> str:
-    return hashlib.sha1((text or "").encode("utf-8")).hexdigest()[:12]
+# Audience hash variant (sha1[:12]); see scripts/_text_hash.py for why
+# this intentionally differs from the voice engine's sha256[:16].
+text_hash = _text_hash.text_hash_sha1_12
 
 
 def data_root_for(tracker_path, data_root=None) -> Path:

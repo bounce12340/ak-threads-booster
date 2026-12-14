@@ -1,16 +1,14 @@
 """File helpers for the voice engine; every write goes through scripts/_atomic.py.
 
-JSON writes call ``atomic_write_json``.  Text and JSONL writes use the same
-contract (backup, temp file, atomic ``os.replace``, prune) built on the
-helpers exported by ``_atomic``.
+``atomic_write_json`` / ``atomic_write_text`` are the single
+implementation in ``_atomic`` (backup, temp file, atomic
+``os.replace``, prune); the wrapper below only preserves this
+module's historical ``keep=5`` default and import path.
 """
 
 from __future__ import annotations
 
 import json
-import os
-import shutil
-import time
 from pathlib import Path
 from typing import Any, Dict, Iterable, List
 
@@ -25,39 +23,8 @@ atomic_write_json = _atomic.atomic_write_json
 
 
 def atomic_write_text(path, text: str, *, backup: bool = True, keep: int = 5) -> None:
-    target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    stamp = _atomic._iso_stamp()
-    tmp = target.with_name(f"{target.name}.tmp-{stamp}")
-    if backup and target.exists():
-        shutil.copy2(target, target.with_name(f"{target.name}.bak-{stamp}"))
-    try:
-        with tmp.open("w", encoding="utf-8", newline="\n") as fh:
-            fh.write(text)
-            fh.flush()
-            try:
-                os.fsync(fh.fileno())
-            except (AttributeError, OSError):
-                pass
-        last = None
-        for attempt in range(5):
-            try:
-                os.replace(tmp, target)
-                last = None
-                break
-            except OSError as exc:
-                last = exc
-                time.sleep(0.2 * (2 ** attempt))
-        if last is not None:
-            raise RuntimeError(f"atomic rename failed for {target}; existing file untouched") from last
-    finally:
-        if tmp.exists():
-            try:
-                tmp.unlink()
-            except OSError:
-                pass
-    if backup:
-        _atomic.prune_backups(target, keep=keep)
+    """Delegate to ``_atomic.atomic_write_text`` (voice default keep=5)."""
+    _atomic.atomic_write_text(path, text, backup=backup, keep=keep)
 
 
 def read_text(path) -> str:

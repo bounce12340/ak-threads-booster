@@ -8,7 +8,6 @@ It is append-only; on read the last row per post wins, and a pair is *current* o
 from __future__ import annotations
 
 import difflib
-import hashlib
 import json
 import math
 import re
@@ -19,6 +18,11 @@ from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from . import _io
 from . import features as F
+
+try:  # scripts/ on sys.path (CLI, tests)
+    import _text_hash  # type: ignore
+except ModuleNotFoundError:  # imported as scripts.voice_engine
+    from scripts import _text_hash  # type: ignore
 
 PAIRS_FILE = "voice_pairs.jsonl"
 MIN_RATIO, MAX_RATIO = 0.5, 1.6
@@ -32,8 +36,9 @@ def path(data_root) -> Path:
     return Path(data_root) / PAIRS_FILE
 
 
-def text_hash(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+# Voice hash variant (sha256[:16]); see scripts/_text_hash.py for why
+# this intentionally differs from the audience engine's sha1[:12].
+text_hash = _text_hash.text_hash_sha256_16
 
 
 def _flat(s: str) -> str:

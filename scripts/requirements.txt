@@ -1,1 +1,7 @@
-requests>=2.28.0
+# Core scripts (voice/audience engines, checkers, renderers) use only
+# the Python 3.9+ standard library — nothing to install.
+#
+# The only third-party dependency is `requests`, used solely by the
+# Threads API fetch path (fetch_threads.py, and update_snapshots.py
+# through it). Install that separately:
+#   pip install -r scripts/requirements-fetch.txt
